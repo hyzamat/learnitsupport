@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT support interview prep</title>
+<meta name="claude:search" content="Interview preparation app for IT support beginners. Each topic, such as DNS, DHCP, Active Directory, VLAN, RAID or connecting a printer, has a short answer to say to the interviewer on one side and a small animated picture with steps on the other. It also has a memory line, a Malayalam explanation and likely follow-up questions. A practice mode asks random questions like flashcards. Clean white and blue look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500&family=Manrope:wght@500;600;700&family=Onest:wght@600;700&display=swap">
+<style>
+/* One light blue palette in every theme, as asked for */
+:root{color-scheme:light;--bg:#fbfcff;--ink:#0a1840;--text:#3d4b74;--mute:#5a688f;--line:#dde6f7;--ice:#e6eeff;--blue:#2468ea;--bright:#2f7bff;--red:#d93a45;
+  --pad:max(20px,5.5vw)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.brand,.keep{font-family:Onest,Manrope,system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+p,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:start;padding:0}
+:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+
+.bar{display:flex;align-items:center;gap:10px;padding:16px var(--pad)}
+.brand{font-size:18px;line-height:1.15;margin-inline-end:auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid #c3d3f3;background:#fff;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+.pill:hover{border-color:var(--bright)}
+.pill.full{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.full:hover{background:#1856cf}
+.pill[aria-pressed=true]{background:var(--ice);border-color:var(--blue);color:#1652c4}
+
+/* description left, animation right */
+.hero{background:linear-gradient(#fbfcff,#f3f7ff 60%,#fbfcff);padding:18px var(--pad) 48px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(32px,5.4vw,96px);max-width:1480px;margin:auto;align-items:center}
+.grp{color:var(--mute);font-weight:600;font-size:17px}
+.segs{display:flex;gap:8px;margin-top:4px}
+.segs button{flex:1;padding:15px 0}
+.segs i{display:block;height:8px;border-radius:4px;background:#e2e9f8;overflow:hidden}
+.segs i::before{content:"";display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--blue),#5b9bff)}
+.segs .past i::before,.segs [aria-current] i::before{width:100%}
+.now{display:flex;align-items:center;gap:14px;font-size:15.5px;color:var(--mute);min-height:48px}
+.now p{flex:1}
+.now b{color:var(--ink);font-weight:700}
+#play{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--blue)}
+#play svg{width:17px;height:17px;fill:currentColor}
+h1{font-size:clamp(34px,4.3vw,62px);line-height:1.07;letter-spacing:-.015em;margin-top:26px}
+h1.long{font-size:clamp(29px,3.1vw,45px);line-height:1.12}
+h1:focus{outline:0}
+.say{margin-top:20px}
+.say p{font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--text);margin-top:8px;max-width:36em}
+.say h2{font:700 15px/1.4 Manrope,sans-serif;color:var(--blue)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stage{border:1px solid var(--line);border-radius:36px;overflow:hidden;
+  background:radial-gradient(circle at 50% 32%,rgb(110 160 255/.34),transparent 56%),radial-gradient(rgb(120 155 225/.26) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(#f7faff,#eef4ff)}
+.stage>svg{display:block;width:100%;height:auto}
+
+/* stage drawing */
+.stage text{font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:700;fill:#0a1840}
+.stage .lb{text-anchor:middle}
+.stage .lb,.stage .lb~.sb{paint-order:stroke;stroke:#f2f6ff;stroke-width:4px;stroke-linejoin:round}
+.stage .sb{fill:#1652c4;text-anchor:middle}
+.stage .inv{fill:#fff}
+.stage .ln{stroke:#c0d2f5;stroke-width:4.5;stroke-linecap:round}
+.stage .ln.hot{stroke:#7fadff}
+.stage .ln.cut{stroke:var(--red);stroke-dasharray:3 11}
+.stage .zn{fill:rgb(47 123 255/.06);stroke:#9dbbf4;stroke-width:1.5;stroke-dasharray:5 5}
+.stage .mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:500;fill:#d5e4ff}
+.halo{fill:#2f7bff;opacity:.16;transform-box:fill-box;transform-origin:center}
+.pop{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+  .segs.run [aria-current] i::before{animation:fill var(--d) linear both}
+  .halo{animation:halo 1.7s ease-in-out infinite}
+  .pop{animation:pop .4s cubic-bezier(.3,1.5,.6,1) both}
+  .ring{animation:ring 1.7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+}
+@keyframes fill{from{width:0}}
+@keyframes halo{50%{transform:scale(1.14);opacity:.28}}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes ring{0%,45%{transform:scale(.2);opacity:0}55%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+/* below */
+.memo{background:var(--ink);color:#fff;padding:40px var(--pad)}
+.memo>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:18px clamp(32px,5.4vw,96px);max-width:1480px;margin:auto;align-items:center}
+.keep{font-size:clamp(24px,2.5vw,36px);line-height:1.16}
+[lang=ml]{font-family:"Anek Malayalam","Nirmala UI",Manrope,sans-serif;font-weight:400;font-size:18.5px;line-height:1.6;color:#d5e1fb}
+.more{padding:44px var(--pad) 56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:44px clamp(32px,5.4vw,96px);max-width:calc(1480px + 2*var(--pad));margin:auto;align-items:start}
+.more h2{font-size:21px;margin-bottom:10px}
+.steps li+li{border-top:1px solid var(--line)}
+.steps button{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;width:100%;min-height:50px;padding:8px 12px 8px 8px;color:var(--text)}
+.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ice);color:var(--blue);font-size:14px}
+.steps button:hover{color:var(--ink)}
+.steps [aria-current]{color:var(--ink);font-weight:700}
+.steps [aria-current] b{background:var(--blue);color:#fff}
+#kbox{margin-top:36px}
+dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+dt{font-weight:700;color:#1652c4;overflow-wrap:anywhere}
+dd,.ask span{color:var(--text)}
+.ask li{padding:13px 0;border-top:1px solid var(--line)}
+.ask b{display:block;font-weight:700}
+.nav{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nav button{min-height:66px;padding:10px 20px;border-radius:18px;border:1.5px solid var(--line);background:#fff;line-height:1.3;font-weight:700}
+.nav button:hover{border-color:var(--bright)}
+.nav small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+#next{text-align:end}
+
+/* topic list */
+#side{display:none;position:fixed;inset:0;z-index:5;background:var(--bg);overflow-y:auto;padding:16px var(--pad) 48px}
+.menu{overflow:hidden}
+.menu #side{display:block}
+.sidetop{display:flex;align-items:center;gap:10px;max-width:1480px;margin:auto}
+#find{flex:1;height:48px;padding:0 18px;border:1.5px solid #c3d3f3;border-radius:24px;background:#fff}
+.ready{max-width:1480px;margin:16px auto 0;color:var(--mute);font-size:15px}
+.track{max-width:1480px;height:8px;border-radius:4px;background:#e2e9f8;margin:8px auto 26px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5b9bff);border-radius:4px}
+#list{columns:270px;column-gap:36px;max-width:1480px;margin:auto}
+#list section{break-inside:avoid;padding-bottom:26px}
+#list h2{font-size:19px;margin-bottom:6px;padding-inline:12px}
+#list li button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border-radius:12px;line-height:1.3;color:var(--text);font-weight:600}
+#list li button:hover{background:var(--ice)}
+#list li button[aria-current=true]{background:var(--blue);color:#fff}
+#list li svg{flex:none;width:17px;height:17px}
+.none{padding:16px 12px;color:var(--mute)}
+
+/* practice */
+.quiz,.reveal,.judge{display:none}
+.prac .quiz{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px;color:var(--mute)}
+.quiz select{height:46px;border-radius:23px;padding:0 14px;background:#fff;border:1.5px solid #c3d3f3;max-width:100%}
+.prac .reveal{display:block;margin-top:20px}
+.reveal p,#done p{font-size:19px;color:var(--text);margin-bottom:22px}
+#done{margin-top:20px}
+.reveal .pill{min-height:56px;padding:0 30px;border-radius:28px;font-size:17px}
+.prac.open .reveal,.prac:not(.open) :is(.say,.prog),.prac:not(.open)~.rest,.prac .acts #know,.prac .acts #skip,.prac~.rest .nav{display:none}
+.prac.open .judge{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+@media(max-width:860px){
+  .bar{padding-block:12px;gap:8px}
+  .brand{font-size:16px}
+  .pill{padding:0 15px;min-height:44px}
+  .hero{padding-top:8px;padding-bottom:32px}
+  .two{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .txt{display:contents}
+  .prog{order:2;margin-top:20px}
+  .stage{order:3;border-radius:26px;margin-top:6px}
+  h1{margin-top:4px}
+  .say{margin-top:12px}
+  .acts{margin-top:16px}
+  .prac:not(.open) .stage{margin-top:28px}
+  .memo>div,.more{grid-template-columns:minmax(0,1fr)}
+  .more{gap:34px}
+}
+@media(max-width:420px){.stage{margin-inline:calc(12px - var(--pad))}.acts .pill{padding:0 13px}}
+</style>
+</head>
+<body>
+<header class="bar"><p class="brand">IT support interview prep</p><button class="pill" id="open">All topics</button><button class="pill" id="start">Practise</button></header>
+<div id="side" role="dialog" aria-label="All topics">
+  <div class="sidetop"><input id="find" type="search" placeholder="Search a topic" aria-label="Search a topic" autocomplete="off"><button class="pill" id="shut">Close</button></div>
+  <p class="ready" id="ready"></p><div class="track"><i id="bar"></i></div>
+  <nav id="list"></nav>
+</div>
+<main class="hero" id="main">
+  <div class="two">
+    <div class="txt">
+      <div class="quiz"><select id="pick" aria-label="Questions from"></select><span id="left"></span><button class="pill" id="quit">Back to learning</button></div>
+      <p class="grp" id="grp"></p>
+      <div class="prog"><div class="segs" id="segs"></div><div class="now"><p id="now" aria-live="off"></p><button id="play" aria-label="Pause animation"></button></div></div>
+      <h1 id="q" tabindex="-1">What is DNS?</h1>
+      <div class="reveal" id="reveal"><p>Say your answer out loud first. Then check it.</p><button class="pill full" id="show">Show answer</button></div>
+      <div id="done" hidden><p>You marked every question here as known. Well done.</p><button class="pill full" id="again">Practise them all again</button></div>
+      <div class="say"><h2>Say this</h2><div id="a"></div>
+        <div class="acts"><button class="pill" id="hear">Listen</button><button class="pill" id="know" aria-pressed="false">I know this</button><button class="pill full" id="skip">Next topic</button></div>
+        <div class="judge"><button class="pill" id="no">Ask me again</button><button class="pill full" id="yes">I know this</button></div></div>
+    </div>
+    <div class="stage"><svg id="st" viewBox="0 0 400 330" role="img" aria-label=""></svg></div>
+  </div>
+</main>
+<div class="rest">
+  <section class="memo"><div><p class="keep" id="keep"></p><p lang="ml" id="ml"></p></div></section>
+  <section class="more">
+    <div><div class="steps"><h2>Step by step</h2><ol id="steps"></ol></div><div id="kbox"><h2>Remember these</h2><dl id="k"></dl></div></div>
+    <div class="ask"><h2>They may also ask</h2><ul id="f"></ul></div>
+    <div class="nav"><button id="prev"></button><button id="next"></button></div>
+  </section>
+</div>
+
+<script>
+/* ---------- CONTENT ----------
+ id, g(roup), t(itle), q(uestion), a(nswer lines), r(emember line), m(alayalam), k(ey facts), f(ollow-ups),
+ n(odes): name:[icon,x,y,label,{h:hidden,w,H}]  l(inks)  z(ones)
+ s(teps): c caption | go [from,to,label,tone,dy] or a list | say | on | mark | set | add | clr | show | hide | cut | tun | win
+*/
+const G={net:'Networking',srv:'Windows Server',m365:'Microsoft 365 and email',sec:'Security',how:'How do you do it?',fix:'How do you fix it?',hr:'About you'};
+const T=[
+/* ===== NETWORKING ===== */
+{id:'dns',g:'net',t:'DNS',q:'What is DNS?',
+ a:['DNS changes a domain name into an IP address.','The main records are A, AAAA and CNAME.','A is for IPv4, AAAA is for IPv6, and CNAME points one name to another name.'],
+ r:'DNS is the phone book of the internet.',
+ m:'വെബ്സൈറ്റിന്റെ പേര് IP address ആക്കി മാറ്റുന്നതാണ് DNS. ഫോണിലെ contacts പോലെ: പേര് നോക്കിയാൽ നമ്പർ കിട്ടും.',
+ k:[['A','Name to IPv4'],['AAAA (four A)','Name to IPv6'],['CNAME','Name to another name'],['MX','Mail server of the domain'],['PTR','IP back to name']],
+ f:[['How do you test DNS?','I run nslookup google.com.'],['How do you clear the DNS cache?','I run ipconfig /flushdns.'],['Which port does DNS use?','Port 53.']],
+ n:{pc:['laptop',62,165,'Your PC'],dns:['server',200,62,'DNS server'],web:['globe',338,165,'Website']},l:[['pc','dns'],['pc','web']],
+ s:[{c:'You type google.com',say:['pc','google.com'],on:['pc']},{c:'The PC asks the DNS server for the IP',go:['pc','dns','IP of google.com?']},{c:'DNS finds the A record and replies',go:['dns','pc','142.250.1.100'],on:['dns']},{c:'The PC opens the website with that IP',go:['pc','web','142.250.1.100'],mark:{web:'ok'}}]},
+
+{id:'ip',g:'net',t:'IP address',q:'What is an IP address?',
+ a:['An IP address is the unique address of a device on a network.','IPv4 looks like 192.168.1.10.','IPv6 is much longer, because IPv4 addresses are running out.'],
+ r:'IP address is the house address of a device.',
+ m:'network-ലെ ഓരോ device-നും ഉള്ള വിലാസമാണ് IP address. വീടിന്റെ address പോലെ.',
+ k:[['IPv4','32 bit, 192.168.1.10'],['IPv6','128 bit, 2001:db8::1'],['Private IP','10.x, 172.16 to 172.31, 192.168.x'],['Public IP','Given by the internet provider']],
+ f:[['How do you check the IP of a PC?','I run ipconfig. For full details, ipconfig /all.'],['Public and private IP, what is the difference?','Private works inside the office. Public works on the internet.'],['Static and dynamic IP?','Static is fixed by hand. Dynamic is given by DHCP.']],
+ n:{pc:['laptop',62,66,'Laptop'],ph:['phone',62,182,'Phone'],sw:['switch',200,125,'Switch'],pr:['printer',338,66,'Printer'],sv:['server',338,182,'Server']},l:[['pc','sw'],['ph','sw'],['sw','pr'],['sw','sv']],
+ s:[{c:'Every device gets its own IP address',set:{pc:'192.168.1.10',ph:'192.168.1.11',pr:'192.168.1.50',sv:'192.168.1.5'}},{c:'The laptop sends a file to the printer IP',go:['pc','sw','to 192.168.1.50']},{c:'The file reaches only the printer',go:['sw','pr','to .50'],mark:{pr:'ok'}}]},
+
+{id:'dhcp',g:'net',t:'DHCP',q:'What is DHCP?',
+ a:['DHCP gives IP addresses to devices automatically.','It works in four steps: Discover, Offer, Request, Acknowledge.','We call it DORA.'],
+ r:'DORA: Discover, Offer, Request, Acknowledge.',
+ m:'device-കൾക്ക് IP address തനിയെ കൊടുക്കുന്നത് DHCP ആണ്. ഹോട്ടലിൽ check-in ചെയ്യുമ്പോൾ room number കിട്ടുന്നത് പോലെ.',
+ k:[['It gives','IP, subnet mask, gateway, DNS'],['Ports','67 server, 68 client'],['Lease','How long the device keeps the IP'],['Scope','The range of IPs it can give']],
+ f:[['The PC shows 169.254.x.x. What is it?','It is an APIPA address. The PC could not reach the DHCP server.'],['How do you get a new IP?','ipconfig /release, then ipconfig /renew.'],['What is a DHCP reservation?','The same device always gets the same IP. Good for printers.']],
+ n:{pc:['laptop',98,82,'New laptop'],sv:['server',322,82,'DHCP server']},l:[['pc','sv']],
+ s:[{c:'Discover: any DHCP server here?',go:['pc','sv','Discover']},{c:'Offer: you can take this IP',go:['sv','pc','Offer .25']},{c:'Request: yes, I want this one',go:['pc','sv','Request .25']},{c:'Acknowledge: it is yours now',go:['sv','pc','Acknowledge'],mark:{pc:'ok'},add:{pc:['IP 192.168.1.25','Mask 255.255.255.0','Gateway 192.168.1.1','DNS 192.168.1.5']}}]},
+
+{id:'gateway',g:'net',t:'Subnet mask and gateway',q:'What are subnet mask and default gateway?',
+ a:['The subnet mask shows which part of the IP is the network.','The default gateway is the router.','The PC sends traffic there to go outside the network.'],
+ r:'The gateway is the exit door of the office network.',
+ m:'office network-ൽ നിന്ന് പുറത്തേക്ക് പോകാനുള്ള വാതിലാണ് gateway. ആ network എത്ര വലുതാണെന്ന് subnet mask പറയും.',
+ k:[['/24','255.255.255.0, 254 devices'],['/25','255.255.255.128, 126 devices'],['/26','255.255.255.192, 62 devices'],['/30','255.255.255.252, 2 devices']],
+ f:[['What happens if the gateway is wrong?','The office network works, but the internet does not.'],['Why do we make subnets?','To divide a big network. It is safer and has less traffic.']],
+ n:{pc:['laptop',62,82,'Laptop'],pr:['printer',62,180,'Printer'],gw:['router',196,132,'Gateway'],web:['globe',340,132,'Internet']},l:[['pc','pr'],['pc','gw'],['gw','web']],z:[[10,14,246,226,'Office 192.168.1.0/24']],
+ s:[{c:'Same network: go straight to the printer',go:['pc','pr','print'],mark:{pr:'ok'}},{c:'Outside address: go to the gateway',go:['pc','gw','google.com'],set:{gw:'192.168.1.1'}},{c:'The gateway sends it to the internet',go:['gw','web','google.com'],mark:{web:'ok'}}]},
+
+{id:'switch',g:'net',t:'Switch and router',q:'What is the difference between a switch and a router?',
+ a:['A switch connects devices inside one network.','A router connects different networks, like the office and the internet.'],
+ r:'Switch is inside. Router goes outside.',
+ m:'ഒരേ office-ലെ device-കളെ ബന്ധിപ്പിക്കുന്നത് switch. office-നെ internet-ലേക്ക് ബന്ധിപ്പിക്കുന്നത് router.',
+ k:[['Switch','Layer 2, uses MAC address'],['Router','Layer 3, uses IP address']],
+ f:[['Hub and switch, what is the difference?','A hub sends data to everyone. A switch sends it only to the right device.'],['What is an access point?','It gives Wi-Fi to phones and laptops.']],
+ n:{a:['laptop',52,75,'PC 1'],b:['laptop',52,178,'PC 2'],sw:['switch',154,125,'Switch'],r:['router',258,125,'Router'],web:['globe',352,125,'Internet']},l:[['a','sw'],['b','sw'],['sw','r'],['r','web']],z:[[8,14,190,226,'Office']],
+ s:[{c:'PC 1 sends a file to PC 2',go:['a','sw','file']},{c:'The switch passes it inside the office',go:['sw','b','file'],mark:{b:'ok'}},{c:'PC 1 opens a website',go:[['a','sw','web'],['sw','r','web']]},{c:'The router takes it to the internet',go:['r','web','web'],on:['r'],mark:{web:'ok'}}]},
+
+{id:'mac',g:'net',t:'IP and MAC address',q:'What is the difference between IP and MAC address?',
+ a:['A MAC address is the hardware address of the network card. It normally does not change.','An IP address is given by the network. It can change.'],
+ r:'MAC is who you are. IP is where you are.',
+ m:'MAC address ആധാർ നമ്പർ പോലെ, മാറില്ല. IP address താമസിക്കുന്ന വീടിന്റെ വിലാസം പോലെ, സ്ഥലം മാറിയാൽ മാറും.',
+ k:[['MAC','48 bit, A4:5E:60:1B:22:9C'],['IP','Changes with the network'],['ARP','Finds the MAC of a known IP']],
+ f:[['How do you find the MAC address?','I run ipconfig /all or getmac.'],['What does ARP do?','It finds the MAC address when we know the IP address.']],
+ n:{a:['laptop',102,95,'Laptop'],b:['laptop',298,95,'Same laptop',{h:1}]},z:[[10,16,180,222,'Office Wi-Fi'],[210,16,180,222,'Home Wi-Fi']],
+ s:[{c:'The laptop has one MAC address',add:{a:['A4:5E:60:1B:22:9C']},on:['a']},{c:'Office Wi-Fi gives it an IP',add:{a:['IP 10.0.0.25']}},{c:'The user takes the laptop home',go:['a','b','go home'],show:['b'],add:{b:['A4:5E:60:1B:22:9C']}},{c:'Same MAC, but a new IP',add:{b:['IP 192.168.0.8']},mark:{b:'ok'},on:['b']}]},
+
+{id:'tcp',g:'net',t:'TCP and UDP',q:'What is the difference between TCP and UDP?',
+ a:['TCP checks that all the data arrives. It is safe but slower.','UDP sends without checking. It is fast.','Websites and email use TCP. Calls and video often use UDP.'],
+ r:'TCP is safe. UDP is speed.',
+ m:'TCP registered post പോലെ, കിട്ടിയെന്ന് ഉറപ്പാക്കും. UDP live call പോലെ, ഇടയ്ക്ക് ഒന്ന് പോയാലും വേഗം മുന്നോട്ട് പോകും.',
+ k:[['TCP','Web, email, file copy, RDP'],['UDP','Voice, video, DNS, DHCP'],['Handshake','SYN, SYN-ACK, ACK']],
+ f:[['What is the three-way handshake?','SYN, SYN-ACK, ACK. TCP does this before it sends data.'],['Why do calls use UDP?','Speed is more important. One lost word is OK.']],
+ n:{a:['laptop',52,66,'Sender'],b:['laptop',348,66,'Receiver'],c:['laptop',52,186,'Sender'],d:['laptop',348,186,'Receiver']},l:[['a','b'],['c','d']],z:[[8,8,384,112,'TCP'],[8,128,384,114,'UDP']],
+ s:[{c:'TCP asks first: SYN',go:['a','b','SYN: hello?']},{c:'The other side answers: SYN-ACK',go:['b','a','SYN-ACK: yes']},{c:'ACK, and then the data goes',go:[['a','b','ACK'],['a','b','data']]},{c:'The receiver confirms every part',go:['b','a','got it'],mark:{b:'ok'}},{c:'UDP just sends. A lost part is not sent again',go:[['c','d','voice 1'],['c','d','voice 2','lost'],['c','d','voice 3']]}]},
+
+{id:'ports',g:'net',t:'Port numbers',q:'Which port numbers do you know?',
+ a:['A port is a door number for each service on a computer.','HTTP is 80, HTTPS is 443 and DNS is 53.','SSH is 22 and Remote Desktop is 3389.'],
+ r:'IP finds the building. Port finds the door.',
+ m:'IP address ഒരു കെട്ടിടമാണെങ്കിൽ port അതിലെ മുറിയുടെ നമ്പറാണ്. ഓരോ service-നും ഓരോ മുറി.',
+ k:[['20, 21','FTP, file transfer'],['22','SSH, secure remote login'],['25, 587','SMTP, sending mail'],['53','DNS'],['67, 68','DHCP'],['80, 443','HTTP, HTTPS'],['110, 143','POP3, IMAP'],['445','SMB, shared folders'],['3389','RDP, remote desktop']],
+ f:[['How do you see open ports on a PC?','I run netstat -an.'],['How do you test one port?','In PowerShell: Test-NetConnection server -Port 443.']],
+ n:{pc:['laptop',62,132,'Client'],a:['bar',314,58,'HTTPS 443',{w:120}],b:['bar',314,106,'SSH 22',{w:120}],c:['bar',314,154,'RDP 3389',{w:120}],d:['bar',314,202,'Telnet 23',{w:120}]},l:[['pc','a'],['pc','b'],['pc','c'],['pc','d']],z:[[238,10,152,230,'Server']],
+ s:[{c:'Opening a website uses door 443',go:['pc','a','website'],mark:{a:'ok'}},{c:'Secure command login uses door 22',go:['pc','b','login'],mark:{b:'ok'}},{c:'Remote Desktop uses door 3389',go:['pc','c','remote'],mark:{c:'ok'}},{c:'Old or unused doors stay closed',go:['pc','d','telnet','bad'],mark:{d:'bad'}}]},
+
+{id:'osi',g:'net',t:'OSI model',q:'What is the OSI model?',
+ a:['The OSI model has seven layers. It shows how data travels in a network.','From the top: Application, Presentation, Session, Transport, Network, Data Link, Physical.','It helps me find where the problem is.'],
+ r:'All People Seem To Need Data Processing.',
+ m:'network പ്രശ്നം എവിടെയാണെന്ന് കണ്ടുപിടിക്കാൻ ഏഴ് തട്ടായി തിരിച്ചതാണ് OSI model. താഴെ cable മുതൽ മുകളിൽ app വരെ.',
+ f:[['Router and switch are in which layer?','Router is layer 3. Switch is layer 2.'],['Where do you start checking?','From layer 1. First cable and power, then go up.'],['TCP is in which layer?','Layer 4, Transport.']],
+ n:{l7:['bar',168,24,'7  Application: HTTP, DNS',{w:300,H:28}],l6:['bar',168,58,'6  Presentation: encryption',{w:300,H:28}],l5:['bar',168,92,'5  Session: start and end',{w:300,H:28}],l4:['bar',168,126,'4  Transport: TCP, UDP',{w:300,H:28}],l3:['bar',168,160,'3  Network: IP, router',{w:300,H:28}],l2:['bar',168,194,'2  Data Link: MAC, switch',{w:300,H:28}],l1:['bar',168,228,'1  Physical: cable, Wi-Fi',{w:300,H:28}],p7:['pt',354,58],p5:['pt',354,108],p4:['pt',354,142],p3:['pt',354,176],p2:['pt',354,205],p1:['pt',354,238]},
+ s:[{c:'Layers 7, 6, 5: the app the user sees',on:['l7','l6','l5'],go:['p7','p5','data']},{c:'Layer 4: TCP or UDP sends the data',on:['l4'],go:['p5','p4','port']},{c:'Layer 3: the router uses the IP',on:['l3'],go:['p4','p3','IP']},{c:'Layer 2: the switch uses the MAC',on:['l2'],go:['p3','p2','MAC']},{c:'Layer 1: signals in the cable',on:['l1'],go:['p2','p1','bits']}]},
+
+{id:'vlan',g:'net',t:'VLAN',q:'What is a VLAN?',
+ a:['A VLAN divides one switch into separate networks.','For example, HR and Guest use the same switch, but they cannot see each other.','It is safer and it reduces traffic.'],
+ r:'One switch, many separate networks.',
+ m:'ഒരു switch-നെ പല network ആയി തിരിക്കുന്നതാണ് VLAN. ഒരേ കെട്ടിടത്തിലെ വേറെ വേറെ flat പോലെ.',
+ k:[['Access port','One VLAN, for a PC'],['Trunk port','Many VLANs, between switches'],['802.1Q','The tag that shows the VLAN number']],
+ f:[['How can two VLANs talk?','With a router or a layer 3 switch. It is called inter-VLAN routing.'],['Access port and trunk port?','Access carries one VLAN to a PC. Trunk carries many VLANs between switches.']],
+ n:{sw:['switch',200,46,'One switch'],a:['laptop',58,176,'HR 1'],b:['laptop',142,176,'HR 2'],c:['laptop',258,176,'Guest 1'],d:['laptop',342,176,'Guest 2']},l:[['sw','a'],['sw','b'],['sw','c'],['sw','d']],z:[[10,116,180,122,'VLAN 10 HR'],[210,116,180,122,'VLAN 20 Guest']],
+ s:[{c:'All PCs are connected to one switch',on:['sw']},{c:'HR can talk to HR',go:['a','b','file'],mark:{b:'ok'}},{c:'A guest tries to open an HR PC',go:['c','sw','open HR?','bad']},{c:'The switch keeps the VLANs apart',mark:{c:'bad'},say:['sw','Not your VLAN']}]},
+
+{id:'vpn',g:'net',t:'VPN',q:'What is a VPN?',
+ a:['A VPN makes a safe, encrypted tunnel over the internet.','Site-to-site VPN connects two offices.','Remote access VPN connects one user to the office.'],
+ r:'VPN is a private tunnel through a public road.',
+ m:'internet-ലൂടെ office-ലേക്ക് ഒരു സുരക്ഷിത തുരങ്കം ഉണ്ടാക്കുന്നതാണ് VPN. പുറത്തുള്ളവർക്ക് അകത്തെ data വായിക്കാൻ പറ്റില്ല.',
+ k:[['Site-to-site','Office to office, always on'],['Remote access','One user to the office'],['IPsec phase 1','Makes the safe channel'],['IPsec phase 2','Protects the real data']],
+ f:[['What is IPsec?','A set of protocols that encrypts and checks the VPN traffic.'],['A user cannot connect to VPN. What do you check?','Internet first, then username, password and MFA, then the VPN settings.']],
+ n:{h:['laptop',48,152,'Home user'],n:['cloud',158,152,'Internet'],hk:['hacker',158,48,'Hacker'],fw:['fw',268,152,'Firewall'],sv:['server',356,152,'Server']},l:[['h','n'],['n','fw'],['fw','sv']],
+ s:[{c:'Without VPN, others may read the data',go:['h','n','my file','bad'],mark:{hk:'!'}},{c:'With VPN, the user logs in to the firewall',go:['h','fw','login + MFA'],mark:{hk:''}},{c:'A safe tunnel opens',tun:['h','fw'],go:['h','fw','#$%&@!'],say:['hk','I cannot read it']},{c:'The user opens office files safely',go:['fw','sv','file'],mark:{sv:'ok'}}]},
+
+/* ===== WINDOWS SERVER ===== */
+{id:'ad',g:'srv',t:'Active Directory',q:'What is Active Directory?',
+ a:['Active Directory keeps all users, computers and groups in one place.','When a user logs in, the domain controller checks the username and password.'],
+ r:'Active Directory is the staff register of the network.',
+ m:'company-യിലെ എല്ലാ user-മാരും computer-കളും ഉള്ള ഒരു register ആണ് Active Directory. login ചെയ്യുമ്പോൾ ഇവിടെയാണ് check ചെയ്യുന്നത്.',
+ k:[['Domain','The company network, company.local'],['Domain controller','The server that checks logins'],['OU','A folder for users or PCs'],['Group','Gives access to many users together']],
+ f:[['What is an OU?','Organizational Unit. A folder in AD, like HR or Sales. We link Group Policy to it.'],['Which tool do you open?','Active Directory Users and Computers, dsa.msc.'],['Which service must AD have?','DNS. Without DNS, PCs cannot find the domain controller.']],
+ n:{u:['woman',46,120,'Sara'],pc:['pc',152,120,'Office PC'],dc:['server',308,78,'Domain controller']},l:[['u','pc'],['pc','dc']],
+ s:[{c:'AD keeps users, computers and groups',on:['dc'],add:{dc:['Users','Computers','Groups']}},{c:'Sara types her username and password',go:['u','pc','sara']},{c:'The PC asks the domain controller',go:['pc','dc','Is this Sara?']},{c:'The domain controller says yes',go:['dc','pc','Yes, let her in']},{c:'Sara can use any office PC this way',mark:{pc:'ok'},on:['pc']}]},
+
+{id:'workgroup',g:'srv',t:'Domain and workgroup',q:'What is the difference between a domain and a workgroup?',
+ a:['In a workgroup, every PC has its own users. It is for home or a very small office.','In a domain, one server controls all users and PCs.'],
+ r:'Workgroup: every PC is its own boss. Domain: one boss.',
+ m:'workgroup-ൽ ഓരോ PC-യും സ്വന്തം കാര്യം നോക്കും. domain-ൽ ഒരു server എല്ലാം നിയന്ത്രിക്കും.',
+ f:[['Which one is better for 50 users?','Domain. I can manage all users from one server.'],['Which Windows can join a domain?','Pro, Enterprise and Education. Home cannot join.']],
+ n:{a:['pc',56,76,'PC 1'],b:['pc',144,76,'PC 2'],c:['pc',100,178,'PC 3'],dc:['server',300,68,'Server'],d:['pc',248,178,'PC 1'],e:['pc',352,178,'PC 2']},l:[['dc','d'],['dc','e']],z:[[8,8,184,234,'Workgroup'],[208,8,184,234,'Domain']],
+ s:[{c:'Workgroup: every PC has its own users',on:['a','b','c']},{c:'One password change means visiting every PC',mark:{a:'!',b:'!',c:'!'}},{c:'Domain: the server has all users',on:['dc']},{c:'One change reaches every PC',go:[['dc','d','new'],['dc','e','new']],mark:{d:'ok',e:'ok'}}]},
+
+{id:'gpo',g:'srv',t:'Group Policy',q:'What is Group Policy?',
+ a:['Group Policy controls settings on many users and computers from one place.','For example: password rules, mapped drives or blocking USB.'],
+ r:'Set it once, it works on every PC.',
+ m:'എല്ലാ PC-യിലും ഒരേ നിയമം ഒറ്റയടിക്ക് കൊണ്ടുവരുന്നതാണ് Group Policy. ഓരോ PC-യിലും പോയി ചെയ്യേണ്ട.',
+ k:[['gpupdate /force','Get the policy now'],['gpresult /r','See which policy is applied'],['gpmc.msc','Open Group Policy Management'],['Order','Local, Site, Domain, OU. Last one wins']],
+ f:[['A policy is not working. What do you check?','I run gpresult /r, then check the OU and the link.'],['How do you apply it immediately?','I run gpupdate /force on the PC.']],
+ n:{me:['it',46,125,'You'],dc:['server',168,125,'Server'],a:['pc',336,44,'PC 1'],b:['pc',336,124,'PC 2'],c:['pc',336,204,'PC 3']},l:[['me','dc'],['dc','a'],['dc','b'],['dc','c']],
+ s:[{c:'You make one policy: block USB',go:['me','dc','Block USB']},{c:'You link it to an OU',on:['dc'],set:{dc:'OU: Sales'}},{c:'Every PC in that OU gets the policy',go:[['dc','a','policy'],['dc','b','policy'],['dc','c','policy']]},{c:'USB is blocked on all of them',mark:{a:'ok',b:'ok',c:'ok'}}]},
+
+{id:'permissions',g:'srv',t:'Share and NTFS permission',q:'What is the difference between share and NTFS permission?',
+ a:['Share permission works only over the network.','NTFS permission works on the PC and over the network.','When both are there, the stricter one wins.'],
+ r:'Two doors. The stricter door wins.',
+ m:'network വഴി folder തുറക്കുമ്പോൾ രണ്ട് വാതിൽ കടക്കണം: share, NTFS. ഏതിലാണോ കുറവ് അനുവാദം, അതാണ് കിട്ടുക.',
+ k:[['Share','Read, Change, Full Control'],['NTFS','Read, Write, Modify, Full Control and more'],['Good habit','Give access to groups, not single users']],
+ f:[['A user cannot open a shared folder. What do you check?','Group membership first, then share and NTFS permission. Then the user signs out and signs in.'],['Share is Full, NTFS is Read. What does the user get?','Read. The stricter one wins.']],
+ n:{u:['user',40,120,'User'],s:['bar',142,120,'Share',{w:76,H:60}],n:['bar',254,120,'NTFS',{w:76,H:60}],f:['folder',356,110,'Folder']},l:[['u','s'],['s','n'],['n','f']],
+ s:[{c:'The user opens a folder on the network',say:['u','Open Reports'],on:['f']},{c:'Door 1: share permission is Full',go:['u','s','open'],mark:{s:'ok'},set:{s:'Full'}},{c:'Door 2: NTFS permission is Read',go:['s','n','open'],mark:{n:'!'},set:{n:'Read'}},{c:'Result: the user can only read',go:['n','f','read'],add:{f:['Read only']}}]},
+
+{id:'raid',g:'srv',t:'RAID',q:'What is RAID?',
+ a:['RAID joins disks together for safety or speed.','RAID 1 is a mirror. It uses two disks.','RAID 5 needs three disks, and it still works if one disk fails.'],
+ r:'0 is speed, 1 is mirror, 5 needs three.',
+ m:'പല disk-കൾ ഒന്നിച്ച് ഉപയോഗിക്കുന്നതാണ് RAID. ഒരു disk കേടായാലും data പോകില്ല. RAID 0-ൽ മാത്രം ഈ സുരക്ഷയില്ല.',
+ k:[['RAID 0','2 or more disks. Fast, no safety'],['RAID 1','2 disks. Same data on both'],['RAID 5','3 or more disks. One can fail'],['RAID 6','4 or more disks. Two can fail'],['RAID 10','4 or more disks. Mirror and speed']],
+ f:[['Is RAID a backup?','No. RAID saves you from disk failure, not from deleted files or ransomware.'],['One disk failed. What do you do?','I check the backup, replace the disk, and let RAID rebuild.']],
+ n:{f:['doc',52,130,'File'],a:['disk',158,66,'Disk 1'],b:['disk',250,66,'Disk 2'],c:['disk',342,66,'Disk 3']},z:[[108,8,284,234,'RAID 5']],
+ s:[{c:'RAID 5 uses three disks',on:['a','b','c']},{c:'The file is cut and saved on the disks',go:[['f','a','A1'],['f','b','A2']],add:{a:['A1'],b:['A2']}},{c:'Extra data, called parity, is saved too',go:['f','c','parity'],add:{c:['Parity']}},{c:'Disk 2 fails. The server still works',mark:{b:'bad'},clr:['b']},{c:'New disk: RAID builds the data again',go:[['a','b','A1'],['c','b','parity']],add:{b:['A2']},mark:{b:'ok'}}]},
+
+{id:'backup',g:'srv',t:'Backup',q:'How do you manage backups?',
+ a:['I follow the 3-2-1 rule: three copies, two types of storage, one copy outside the office.','I check the backup report every day.','I also test the restore.'],
+ r:'3 copies, 2 types, 1 outside.',
+ m:'data-യുടെ മൂന്ന് copy വെക്കുക. രണ്ട് തരം storage-ൽ, ഒന്ന് office-ന് പുറത്ത്.',
+ k:[['Full','Copies everything'],['Incremental','Changes since the last backup'],['Differential','Changes since the last full backup']],
+ f:[['Which backup tools do you know?','Windows Server Backup and Acronis.'],['How do you know the backup is good?','I restore a test file and open it.']],
+ n:{s:['server',60,150,'Server'],d:['disk',200,62,'Backup disk'],c:['cloud',340,150,'Cloud']},l:[['s','d'],['d','c'],['s','c']],
+ s:[{c:'Copy 1 is the live data on the server',on:['s'],set:{s:'Copy 1'}},{c:'Copy 2 goes to a backup disk',go:['s','d','backup'],set:{d:'Copy 2'}},{c:'Copy 3 goes outside the office',go:['d','c','backup'],set:{c:'Copy 3'}},{c:'Ransomware locks the server',mark:{s:'bad'},say:['s','Files locked!']},{c:'You restore from the safe copy',go:['c','s','restore'],mark:{s:'ok'}}]},
+
+{id:'patching',g:'srv',t:'Patching',q:'Why is patching important?',
+ a:['Patches fix security holes and bugs.','First I test the patch on a few PCs.','Then I update all PCs, after office hours.'],
+ r:'Test first. Then patch all.',
+ m:'software-ലെ ഓട്ട അടക്കുന്നതാണ് patch. ആദ്യം കുറച്ച് PC-യിൽ test ചെയ്യുക, പിന്നെ എല്ലാത്തിലും.',
+ f:[['A patch made a problem. What do you do?','I uninstall that update, stop it for other PCs, and report it.'],['What about Windows 10?','Normal support ended in October 2025, so we plan to move to Windows 11.'],['What do you do before patching a server?','I take a backup and inform the users.']],
+ n:{h:['hacker',56,58,'Hacker'],p:['pc',330,58,'Office PCs'],me:['it',56,182,'You'],t:['laptop',196,182,'Test PC']},l:[['h','p'],['me','t'],['t','p']],
+ s:[{c:'Old software has a security hole',mark:{p:'!'},on:['p']},{c:'A hacker can use that hole',go:['h','p','attack','bad'],mark:{p:'bad'}},{c:'You test the patch on one PC',go:['me','t','patch'],mark:{t:'ok'}},{c:'It works, so you patch all PCs',go:['t','p','patch'],mark:{p:'ok'}},{c:'Now the attack fails',go:['h','p','attack','lost']}]},
+
+/* ===== M365 ===== */
+{id:'m365',g:'m365',t:'Microsoft 365 admin center',q:'What do you do in the Microsoft 365 admin center?',
+ a:['I create users and assign licences.','I reset passwords and manage groups.','I also check mailbox and access problems.'],
+ r:'User, licence, password, group.',
+ m:'user ഉണ്ടാക്കുക, licence കൊടുക്കുക, password മാറ്റുക. ഇതെല്ലാം ചെയ്യുന്ന online control panel ആണ് admin center.',
+ k:[['admin.microsoft.com','The admin center address'],['Exchange admin center','Mailbox settings'],['Microsoft Entra ID','Users and sign-in. Old name: Azure AD']],
+ f:[['A new user has no mailbox. Why?','Most likely the licence is not assigned. I check that first.'],['What is Microsoft Entra ID?','It is the new name of Azure Active Directory. It checks cloud logins.']],
+ n:{me:['it',46,105,'You'],c:['cloud',172,105,'Admin center'],u:['user',326,66,'New user']},l:[['me','c'],['c','u']],
+ s:[{c:'You create the user',go:['me','c','new user'],add:{u:['Account']}},{c:'You assign a licence',go:['c','u','licence'],add:{u:['Licence']}},{c:'The mailbox is made automatically',go:['c','u','mailbox'],add:{u:['Mailbox']}},{c:'You add the user to groups and Teams',go:['c','u','group'],add:{u:['Sales team']},mark:{u:'ok'}}]},
+
+{id:'shared-mailbox',g:'m365',t:'Shared mailbox and distribution list',q:'Shared mailbox and distribution list: what is the difference?',
+ a:['A shared mailbox is one mailbox that many people open, like info@company.com.','A distribution list is only an address. It sends a copy to every member.'],
+ r:'Shared: one box. List: many copies.',
+ m:'shared mailbox പലർ തുറക്കുന്ന ഒരു പെട്ടി. distribution list-ൽ ഓരോരുത്തരുടെയും പെട്ടിയിലേക്ക് copy പോകും.',
+ f:[['Does a shared mailbox need a licence?','No, up to 50 GB it does not need one.'],['What is a Microsoft 365 group?','A team space with shared mail, calendar and files. It can work with Teams.']],
+ n:{m:['mail',50,60,'Mail'],b:['mail',190,60,'info@ mailbox'],u:['user',290,60,'Ali'],v:['woman',356,60,'Sara'],m2:['mail',50,180,'Mail'],d:['list',190,180,'all@ list'],x:['mail',290,180,'Ali'],y:['mail',356,180,'Sara']},l:[['m','b'],['b','u'],['m2','d'],['d','x']],z:[[8,6,384,114,'Shared mailbox'],[8,128,384,114,'Distribution list']],
+ s:[{c:'Shared: the mail stays in one mailbox',go:['m','b','order']},{c:'Ali and Sara open the same mailbox',on:['b'],go:['u','b','open'],mark:{u:'ok',v:'ok'}},{c:'List: the mail comes to the list address',go:['m2','d','news']},{c:'Everyone gets a copy in their own inbox',go:['d','x','copy'],mark:{x:'ok',y:'ok'}}]},
+
+{id:'smtp',g:'m365',t:'SMTP, POP3, IMAP',q:'What are SMTP, POP3 and IMAP?',
+ a:['SMTP sends email. POP3 and IMAP receive email.','POP3 downloads mail to one device.','IMAP keeps mail on the server, so all devices see the same mail.'],
+ r:'SMTP sends. IMAP syncs. POP3 pulls down.',
+ m:'mail അയക്കാൻ SMTP. വായിക്കാൻ POP3 അല്ലെങ്കിൽ IMAP. IMAP ആണെങ്കിൽ എല്ലാ device-ലും ഒരേ mail കാണാം.',
+ k:[['SMTP','25 and 587'],['POP3','110, secure 995'],['IMAP','143, secure 993']],
+ f:[['User needs mail on laptop and phone. POP3 or IMAP?','IMAP, because both devices show the same mail.'],['Mail is received but not sent. What do you check?','The SMTP settings: server, port 587 and login.']],
+ n:{a:['laptop',48,125,'Sender'],s:['server',184,125,'Mail server'],b:['pc',334,52,'POP3 PC'],p:['phone',334,176,'IMAP phone']},l:[['a','s'],['s','b'],['s','p']],
+ s:[{c:'SMTP sends the mail to the server',go:['a','s','SMTP']},{c:'POP3 downloads it to one PC',go:['s','b','POP3'],set:{b:'Only on this PC'}},{c:'IMAP shows the mail kept on the server',go:['s','p','IMAP'],set:{p:'Same everywhere'},mark:{p:'ok'}}]},
+
+/* ===== SECURITY ===== */
+{id:'firewall',g:'sec',t:'Firewall and FortiGate',q:'What is a firewall?',
+ a:['A firewall allows or blocks traffic using rules.','In FortiGate, a policy has source, destination, service, schedule and action.','If no rule matches, the traffic is blocked.'],
+ r:'No rule, no entry.',
+ m:'network-ന്റെ security guard ആണ് firewall. list-ൽ ഉള്ളവരെ മാത്രം അകത്തേക്ക് വിടും.',
+ k:[['Source','Who is coming'],['Destination','Where they want to go'],['Service','Which port, like HTTPS'],['Action','Accept or deny']],
+ f:[['How does FortiGate read the policies?','Top to bottom. The first match is used.'],['What is NAT?','It changes private IPs to a public IP, so office PCs can use the internet.'],['How do you allow a new service?','I make a policy only for that source, destination and port, then I test it and check the log.']],
+ n:{w:['globe',50,125,'Internet'],f:['fw',196,125,'Firewall'],s:['server',342,125,'Web server']},l:[['w','f'],['f','s']],
+ s:[{c:'Web traffic comes to the firewall',go:['w','f','HTTPS 443']},{c:'A rule allows it',go:['f','s','HTTPS 443'],mark:{s:'ok'}},{c:'Unknown traffic comes',go:['w','f','RDP 3389','bad']},{c:'No rule matches, so it is blocked',mark:{f:'bad'},say:['f','Denied']}]},
+
+{id:'phishing',g:'sec',t:'Phishing',q:'A user clicked a phishing link. What do you do?',
+ a:['First I disconnect the PC from the network.','I reset the password and sign out all sessions.','Then I scan the PC and report to the security team.'],
+ r:'Disconnect, reset, scan, report.',
+ m:'ആദ്യം network-ൽ നിന്ന് മാറ്റുക, പിന്നെ password മാറ്റുക, പിന്നെ scan, പിന്നെ report. user-നെ വഴക്ക് പറയരുത്.',
+ f:[['How do you know a mail is phishing?','Wrong sender address, urgent words and a strange link.'],['How do you stop it next time?','User training, MFA and mail filter.']],
+ n:{h:['hacker',52,58,'Hacker'],p:['pc',200,58,'User PC'],n:['cloud',344,58,'Office network'],me:['it',52,182,'You'],a:['lock',200,182,'Account'],t:['shield',344,182,'Security team']},l:[['h','p'],['p','n'],['me','a'],['a','t']],
+ s:[{c:'A fake mail comes and the user clicks',go:['h','p','You won!','bad'],mark:{p:'bad'}},{c:'You disconnect the PC from the network',cut:['p-n'],on:['p']},{c:'You reset the password, sign out sessions',go:['me','a','new password'],mark:{a:'ok'}},{c:'You scan and clean the PC',go:['me','p','scan'],mark:{p:'ok'}},{c:'You report it to the security team',go:['a','t','report'],mark:{t:'ok'}}]},
+
+{id:'mfa',g:'sec',t:'MFA',q:'What is MFA?',
+ a:['MFA means two or more proofs to log in.','For example, a password and a code on the phone.','If someone steals the password, the account is still protected.'],
+ r:'Something you know, plus something you have.',
+ m:'password മാത്രം പോരാ, phone-ലെ code കൂടി വേണം. ATM card-ഉം PIN-ഉം പോലെ.',
+ f:[['The user got a new phone and MFA fails. What do you do?','I confirm the identity first. Then I reset MFA in Entra ID, and the user registers the new phone.'],['Give examples of MFA.','Authenticator app, text message code, fingerprint, security key.']],
+ n:{u:['user',50,60,'User'],h:['hacker',50,182,'Hacker'],c:['cloud',196,120,'Microsoft 365'],p:['phone',344,120,'User phone']},l:[['u','c'],['h','c'],['c','p']],
+ s:[{c:'The user types the password',go:['u','c','password']},{c:'The phone asks: is it you?',go:['c','p','Is it you?']},{c:'The user approves and logs in',go:['p','c','Yes'],mark:{c:'ok',u:'ok'}},{c:'A hacker has the stolen password',go:['h','c','password','bad'],mark:{c:''}},{c:'No phone, so no entry',mark:{h:'bad',c:'ok'},say:['h','Blocked']}]},
+
+{id:'splunk',g:'sec',t:'Splunk and logs',q:'What is Splunk?',
+ a:['Splunk collects logs from servers, firewalls and PCs in one place.','I can search the logs and get alerts when something is wrong.'],
+ r:'All logs in one place. Search and alert.',
+ m:'എല്ലാ device-ന്റെയും log ഒരിടത്ത് കൂട്ടി നോക്കാനുള്ള tool ആണ് Splunk. എല്ലാ CCTV-യും ഒരു screen-ൽ കാണുന്നത് പോലെ.',
+ k:[['Log','A record of what happened'],['SIEM','A tool that collects logs and finds threats'],['Event ID 4625','Failed login in Windows'],['Event ID 4624','Successful login in Windows']],
+ f:[['Give one example.','Many failed logins from one IP. It can be a password attack.'],['Where are logs on a Windows PC?','In Event Viewer.']],
+ n:{f:['fw',50,42,'Firewall'],s:['server',50,122,'Server'],p:['pc',50,204,'PC'],k:['chart',204,122,'Splunk'],me:['it',346,122,'You']},l:[['f','k'],['s','k'],['p','k'],['k','me']],
+ s:[{c:'All devices send their logs',go:[['f','k','log'],['s','k','log'],['p','k','log']]},{c:'Splunk keeps them in one place',on:['k']},{c:'It finds 50 failed logins from one IP',mark:{k:'!'},say:['k','50 failed logins']},{c:'You get an alert',go:['k','me','alert','bad']},{c:'You check it and block that IP',go:['k','f','block IP'],mark:{f:'ok',k:'ok'}}]},
+
+{id:'ceh',g:'sec',t:'Ethical hacking',q:'You have CEH. What are the phases of hacking?',
+ a:['There are five phases: Reconnaissance, Scanning, Gaining access, Maintaining access and Clearing tracks.','An ethical hacker does this with permission, to find and fix weak points.'],
+ r:'Look, scan, enter, stay, clean.',
+ m:'hacker ചെയ്യുന്ന അതേ വഴി, പക്ഷേ അനുവാദത്തോടെ. ദുർബലമായ സ്ഥലം കണ്ടെത്തി ശരിയാക്കാനാണ് ഇത്.',
+ k:[['Confidentiality','Only the right people can see data'],['Integrity','Nobody changed the data'],['Availability','Data is there when needed']],
+ f:[['What is the CIA triad?','Confidentiality, Integrity, Availability. The three goals of security.'],['Name some tools.','Nmap for scanning, Wireshark for traffic, Burp Suite for websites.'],['Vulnerability, threat and risk?','Vulnerability is the weak point. Threat is the danger. Risk is the chance of damage.']],
+ n:{a:['bar',134,32,'1  Reconnaissance',{w:220,H:34}],b:['bar',134,78,'2  Scanning',{w:220,H:34}],c:['bar',134,124,'3  Gaining access',{w:220,H:34}],d:['bar',134,170,'4  Maintaining access',{w:220,H:34}],e:['bar',134,216,'5  Clearing tracks',{w:220,H:34}],p:['shield',326,112,'With permission']},
+ s:[{c:'Reconnaissance: collect public information',on:['a']},{c:'Scanning: find open ports and weak points',on:['b']},{c:'Gaining access: enter using a weak point',on:['c']},{c:'Maintaining access: stay inside',on:['d']},{c:'Clearing tracks: remove the logs',on:['e']},{c:'Ethical hacker: report it and help fix it',on:['p'],mark:{p:'ok'}}]},
+
+/* ===== HOW TO ===== */
+{id:'printer',g:'how',t:'Connect a network printer',q:'How do you connect a network printer?',
+ a:['First I connect the printer to the network and note its IP address.','On the PC, I open Printers and scanners and add the printer by IP.','Then I install the driver and print a test page.'],
+ r:'Network, IP, add, driver, test.',
+ m:'printer network-ൽ കൊടുക്കുക, IP നോക്കുക, PC-യിൽ ആ IP add ചെയ്യുക, driver ഇടുക, test page എടുക്കുക.',
+ f:[['Why should a printer have a fixed IP?','If the IP changes, the PCs cannot find the printer.'],['How do you give one printer to many users?','I share it from a print server, or send it with Group Policy.'],['How do you connect a USB printer?','I plug in the cable. Windows installs the driver. Then I print a test page.']],
+ n:{p:['printer',322,64,'Printer'],s:['switch',322,188,'Office switch']},l:[['s','p']],
+ s:[{c:'Connect the printer to the network',go:['s','p','cable'],win:{t:'Printer screen',r:['Network','Wired: connected'],hit:1}},{c:'Note the printer IP address',win:{t:'Printer screen',r:['Network','IP: 192.168.1.50'],hit:1},set:{p:'192.168.1.50'}},{c:'On the PC, open Settings and add a device',win:{t:'Settings',r:['Bluetooth & devices','Printers & scanners','*Add device'],hit:2}},{c:'Choose Add manually and type the IP',win:{t:'Add a printer',r:['Add using an IP address','_192.168.1.50','*Next'],hit:1}},{c:'Install the printer driver',win:{t:'Printer driver',r:['Choose the brand','Choose the model','*Install'],hit:2}},{c:'Print a test page',win:{t:'Printer is ready',r:['*Print a test page'],hit:0},go:['s','p','test page'],mark:{p:'ok'}}]},
+
+{id:'join-domain',g:'how',t:'Join a PC to the domain',q:'How do you join a PC to the domain?',
+ a:['First I set the PC DNS to the domain controller.','I open System Properties, click Change and type the domain name.','I enter the admin account and restart the PC.'],
+ r:'DNS, domain name, admin login, restart.',
+ m:'PC-യെ company domain-ൽ ചേർക്കുന്നതാണ് ഇത്. DNS ശരിയല്ലെങ്കിൽ PC-ക്ക് domain കണ്ടുപിടിക്കാൻ പറ്റില്ല, അതുകൊണ്ട് DNS ആദ്യം.',
+ f:[['It says the domain could not be contacted. Why?','Mostly DNS is wrong. I check DNS and ping the domain controller.'],['What is the short command to open it?','sysdm.cpl']],
+ n:{p:['laptop',322,56,'PC'],d:['server',322,178,'Domain controller']},l:[['p','d']],
+ s:[{c:'Set the PC DNS to the domain controller',win:{t:'IPv4 settings',r:['Preferred DNS server','_192.168.1.10'],hit:1},set:{d:'192.168.1.10'}},{c:'Open System Properties, click Change',win:{t:'System Properties',r:['Computer Name','*Change...'],hit:1}},{c:'Choose Domain and type the name',win:{t:'Member of',r:['Domain','_company.local','*OK'],hit:1}},{c:'Enter the domain admin account',win:{t:'Windows Security',r:['_admin','_********','*OK'],hit:2},go:['p','d','join']},{c:'Restart the PC',win:{t:'Welcome to the domain',r:['*Restart now'],hit:0},mark:{p:'ok'}}]},
+
+{id:'password',g:'how',t:'Reset a password',q:'How do you reset a user password?',
+ a:['First I confirm the identity of the user.','In Active Directory Users and Computers, I right-click the user and choose Reset Password.','I tick: user must change password at next logon.'],
+ r:'Confirm the person, then reset.',
+ m:'ആദ്യം ആളെ ഉറപ്പാക്കുക, പിന്നെ മാത്രം reset. വിളിക്കുന്നത് വേറെ ആരെങ്കിലും ആകാം.',
+ f:[['The account is locked. What do you do?','I open the user properties, Account tab, and tick Unlock account.'],['The account locks again and again. Why?','An old password is saved somewhere, like a phone or a mapped drive.'],['Do you ask the user for the password?','No, never.']],
+ n:{u:['woman',322,72,'Sara'],d:['server',322,186,'Active Directory']},
+ s:[{c:'Confirm that this is really the user',say:['u','I forgot it!'],win:{t:'Check first',r:['Employee ID','Call back or ask manager'],hit:0}},{c:'Find the user in Active Directory',win:{t:'AD Users and Computers',r:['HR','Sales','Sara Ali'],hit:2},on:['d']},{c:'Right-click and choose Reset Password',win:{t:'Sara Ali',r:['Properties','Disable Account','Reset Password...'],hit:2}},{c:'Tick: change password at next logon',win:{t:'Reset Password',r:['_********','+Must change at next logon','*OK'],hit:1}},{c:'Sara logs in and makes her own password',win:{t:'Sign in',r:['_sara','_new password','*Sign in'],hit:2},mark:{u:'ok'}}]},
+
+{id:'onboarding',g:'how',t:'New employee setup',q:'A new employee is joining. What do you do?',
+ a:['I create the user in Active Directory and add the right groups.','I assign the Microsoft 365 licence, so mail and Teams work.','I prepare the laptop and test the login before the first day.'],
+ r:'Account, group, licence, laptop.',
+ m:'account, group, licence, laptop. ഈ നാല് കാര്യം ഓർത്താൽ മതി.',
+ f:[['An employee is leaving. What do you do?','I disable the account, sign out all sessions, keep the mailbox and take back the laptop.'],['How do you know which access to give?','HR or the manager must approve it. I give only what the job needs.']],
+ n:{me:['it',44,124,'You'],a:['server',166,58,'Active Directory'],m:['cloud',166,184,'Microsoft 365'],l:['laptop',270,124,'Laptop'],u:['user',354,124,'New user']},l:[['me','a'],['me','m'],['a','l'],['m','l'],['l','u']],
+ s:[{c:'Create the user and add groups',go:['me','a','new user'],mark:{a:'ok'}},{c:'Assign the Microsoft 365 licence',go:['me','m','licence'],mark:{m:'ok'}},{c:'Join the laptop to the domain, add apps',go:[['a','l','domain'],['m','l','apps']],mark:{l:'ok'}},{c:'Give the laptop and help with first login',go:['l','u','ready'],mark:{u:'ok'}}]},
+
+{id:'map-drive',g:'how',t:'Map a network drive',q:'How do you map a network drive?',
+ a:['I open File Explorer, This PC, and click Map network drive.','I choose a letter and type the path, like \\\\server\\share.','I tick Reconnect at sign-in.'],
+ r:'Letter, path, reconnect.',
+ m:'server-ലെ folder നമ്മുടെ PC-യിൽ ഒരു drive പോലെ കാണിക്കുന്നതാണ് ഇത്.',
+ f:[['How do you do it for all users?','With Group Policy, using drive maps.'],['The drive shows a red cross. What do you check?','Network or VPN first, then the server, then permission.'],['Can you do it with a command?','net use S: \\\\server\\share']],
+ n:{f:['folder',322,62,'Server folder'],p:['laptop',322,184,'User PC']},l:[['f','p']],
+ s:[{c:'Open File Explorer and go to This PC',win:{t:'File Explorer',r:['Home','This PC'],hit:1}},{c:'Click Map network drive',win:{t:'This PC',r:['Add a network location','Map network drive'],hit:1}},{c:'Choose a letter and type the path',win:{t:'Map network drive',r:['Drive: S:','_\\\\server\\share','+Reconnect at sign-in','*Finish'],hit:1}},{c:'The folder now looks like a drive',win:{t:'This PC',r:['Windows (C:)','share (S:)'],hit:1},go:['f','p','S: drive'],mark:{p:'ok'}}]},
+
+{id:'outlook',g:'how',t:'Set up Outlook',q:'How do you set up Outlook for a user?',
+ a:['I open Outlook and type the email address.','The user signs in with password and MFA.','Outlook finds the settings automatically. Then I send a test mail.'],
+ r:'Email, sign in, test mail.',
+ m:'email address type ചെയ്ത് sign in ചെയ്താൽ ബാക്കി settings Outlook തനിയെ എടുക്കും.',
+ f:[['How does Outlook find the settings?','With Autodiscover.'],['PST and OST, what is the difference?','OST is the offline copy of the mailbox. PST is a file for archive or backup.']],
+ n:{c:['cloud',322,62,'Microsoft 365'],p:['laptop',322,184,'User PC']},l:[['p','c']],
+ s:[{c:'Open Outlook and type the email address',win:{t:'Outlook',r:['_sara@company.com','*Connect'],hit:0}},{c:'The user enters the password and MFA',win:{t:'Sign in',r:['_********','Approve on phone','*Next'],hit:1},go:['p','c','sign in']},{c:'Outlook gets the settings automatically',go:['c','p','settings'],win:{t:'Outlook',r:['Finding settings...','Mailbox added'],hit:1}},{c:'Send a test mail',win:{t:'New mail',r:['_To: me','_Test','*Send'],hit:2},go:['p','c','test mail'],mark:{p:'ok'}}]},
+
+{id:'imaging',g:'how',t:'Laptop imaging',q:'How do you set up many laptops quickly?',
+ a:['I prepare one laptop with Windows, updates and apps.','I take an image with Acronis and put it on the other laptops.','Then I change the PC name and join the domain.'],
+ r:'Prepare one, copy to many.',
+ m:'ഒരു laptop മുഴുവൻ ready ആക്കി അതിന്റെ copy എടുക്കുക. ആ copy മറ്റ് laptop-കളിൽ ഇടുക. ഒരുപാട് സമയം ലാഭിക്കാം.',
+ f:[['Why do you change the PC name?','Two PCs cannot have the same name in one domain.'],['What is Sysprep?','It removes unique IDs from Windows, so the image is safe for many PCs.']],
+ n:{m:['laptop',62,72,'Master laptop'],i:['disk',196,72,'Image'],a:['laptop',336,44,'Laptop 1'],b:['laptop',336,124,'Laptop 2'],c:['laptop',336,204,'Laptop 3']},l:[['m','i'],['i','a'],['i','b'],['i','c']],
+ s:[{c:'Prepare one laptop fully',on:['m'],add:{m:['Windows','Updates','Office apps']}},{c:'Take an image of it with Acronis',go:['m','i','copy'],mark:{i:'ok'}},{c:'Put the image on the other laptops',go:[['i','a','image'],['i','b','image'],['i','c','image']]},{c:'Change each name and join the domain',set:{a:'',b:''},mark:{a:'ok',b:'ok',c:'ok'}}]},
+
+{id:'cctv',g:'how',t:'CCTV and NVR',q:'How do you set up CCTV cameras?',
+ a:['I connect the cameras to a PoE switch. One cable gives power and network.','I add the cameras to the NVR by IP address.','Then I set the recording and a strong password.'],
+ r:'Camera, PoE switch, NVR, screen.',
+ m:'camera, PoE switch, NVR, screen. ഒരു cable മതി, power-ഉം data-യും അതിലൂടെ പോകും.',
+ f:[['DVR and NVR, what is the difference?','DVR is for analog cameras. NVR is for IP cameras.'],['One camera shows no video. What do you check?','Cable and PoE light first, then ping the camera IP, then the password in the NVR.'],['What is PoE?','Power over Ethernet. Power and data in one network cable.']],
+ n:{a:['cam',50,58,'Camera 1'],b:['cam',50,180,'Camera 2'],s:['switch',156,118,'PoE switch'],n:['nvr',264,118,'NVR'],t:['tv',354,118,'Screen']},l:[['a','s'],['b','s'],['s','n'],['n','t']],
+ s:[{c:'The switch gives power through the cable',go:[['s','a','power'],['s','b','power']]},{c:'The cameras send video on the same cable',go:[['a','s','video'],['b','s','video']]},{c:'Add the cameras to the NVR by IP',go:['s','n','video'],set:{n:'2 cameras'}},{c:'The NVR records and shows the video',go:['n','t','view'],mark:{n:'ok',t:'ok'}}]},
+
+{id:'remote',g:'how',t:'Remote support',q:'How do you help a user who is not in the office?',
+ a:['I ask the user for permission first.','I connect with a tool like Quick Assist, AnyDesk or Remote Desktop.','I fix the problem and ask the user to test it.'],
+ r:'Ask, connect, fix, confirm.',
+ m:'user-ന്റെ അനുവാദം ചോദിച്ച ശേഷം മാത്രം connect ചെയ്യുക. എന്താണ് ചെയ്യുന്നതെന്ന് പറഞ്ഞുകൊണ്ടിരിക്കുക.',
+ f:[['Which port does Remote Desktop use?','3389.'],['Is it safe to open RDP to the internet?','No. The user must connect by VPN first.']],
+ n:{u:['laptop',62,132,'User PC'],c:['cloud',200,132,'Internet'],me:['it',338,132,'You']},l:[['u','c'],['c','me']],
+ s:[{c:'Ask for permission',say:['me','May I connect?'],on:['me']},{c:'The user shares the code',go:['u','me','code 482 913']},{c:'You connect and see the screen',go:['me','u','connect'],on:['u']},{c:'You fix it and explain',go:['me','u','fix'],mark:{u:'ok'}},{c:'The user tests it, then you close the ticket',say:['u','It works, thanks!']}]},
+
+/* ===== FIX ===== */
+{id:'no-internet',g:'fix',t:'No internet',q:'A user says there is no internet. What do you do?',
+ a:['First I check the cable or Wi-Fi, and ask if others have the same problem.','I run ipconfig and ping the gateway.','Then I ping 8.8.8.8 and check DNS.'],
+ r:'Cable, IP, gateway, internet, DNS.',
+ m:'അടുത്ത് നിന്ന് ദൂരത്തേക്ക് നോക്കുക: cable, IP, gateway, internet, DNS.',
+ f:[['8.8.8.8 works but google.com does not. Why?','It is a DNS problem.'],['The IP is 169.254.x.x. What do you do?','DHCP problem. I run ipconfig /release and /renew, then check the DHCP server.'],['The whole office is down. What do you check?','The router, the firewall and the internet provider.']],
+ n:{p:['laptop',322,36,'User PC'],g:['router',322,120,'Gateway'],w:['globe',322,200,'Internet']},l:[['p','g'],['g','w']],
+ s:[{c:'Check the cable or Wi-Fi first',win:{t:'First look',r:['Cable or Wi-Fi is on','Are others working?'],hit:0},on:['p']},{c:'Check the IP address',win:{k:1,t:'Command Prompt',r:['> ipconfig','IPv4:    192.168.1.25','Gateway: 192.168.1.1']},mark:{p:'ok'}},{c:'Ping the gateway',win:{k:1,t:'Command Prompt',r:['> ping 192.168.1.1','Reply: time 1ms']},go:['p','g','ping'],mark:{g:'ok'}},{c:'Ping the internet',win:{k:1,t:'Command Prompt',r:['> ping 8.8.8.8','Reply: time 4ms']},go:['g','w','ping'],mark:{w:'ok'}},{c:'Check DNS. Here is the problem',win:{k:1,t:'Command Prompt',r:['> nslookup google.com','DNS request timed out']},mark:{w:'!'}},{c:'Correct the DNS server and test again',win:{t:'IPv4 settings',r:['Preferred DNS server','_192.168.1.5','*OK'],hit:1},mark:{w:'ok'}}]},
+
+{id:'printer-fix',g:'fix',t:'Printer not printing',q:'The printer is not printing. What do you do?',
+ a:['I check power, paper and the network cable.','I check the print queue and clear stuck jobs.','I restart the Print Spooler service and print a test page.'],
+ r:'Power, paper, queue, spooler.',
+ m:'എളുപ്പമുള്ളത് ആദ്യം: power, paper, cable. പിന്നെ queue, പിന്നെ spooler.',
+ f:[['What is the Print Spooler?','The Windows service that manages print jobs.'],['Only one user cannot print. What does that mean?','The printer is fine. The problem is on that PC.'],['It shows offline. What do you check?','I ping the printer IP. Maybe the IP has changed.']],
+ n:{p:['printer',322,64,'Printer'],c:['laptop',322,184,'User PC']},l:[['c','p']],
+ s:[{c:'Look at the printer first',win:{t:'At the printer',r:['Power is on','Paper is there','Cable is connected'],hit:0},on:['p'],mark:{p:'!'}},{c:'Open the queue and clear stuck jobs',win:{t:'Print queue',r:['Report.pdf: error','*Cancel all'],hit:1}},{c:'Restart the Print Spooler',win:{t:'Services',r:['Print Spooler','*Restart'],hit:1}},{c:'Print a test page',win:{t:'Printer properties',r:['*Print test page'],hit:0},go:['c','p','test page'],mark:{p:'ok'}}]},
+
+{id:'slow-pc',g:'fix',t:'Slow computer',q:'A user says the computer is slow. What do you do?',
+ a:['I open Task Manager and check CPU, memory and disk.','I close heavy apps and stop extra startup apps.','Then I check disk space, updates and malware.'],
+ r:'Task Manager, startup, space, scan.',
+ m:'Task Manager തുറന്നാൽ എന്താണ് PC-യെ പതുക്കെയാക്കുന്നതെന്ന് കാണാം.',
+ f:[['How do you open Task Manager?','Ctrl + Shift + Esc.'],['It is still slow. What next?','I check if it needs more RAM or an SSD.'],['What do you ask the user first?','When did it start, and is it one app or everything?']],
+ n:{p:['pc',322,110,'User PC']},
+ s:[{c:'Open Task Manager and look',win:{t:'Task Manager',r:['CPU  15%','Memory  96%','Disk  20%'],hit:1},mark:{p:'!'}},{c:'Close the app that uses too much',win:{t:'Task Manager',r:['Browser  6 GB','*End task'],hit:1}},{c:'Turn off extra startup apps',win:{t:'Startup apps',r:['Game launcher','Music app','*Disable'],hit:2}},{c:'Check free space and scan for malware',win:{t:'Final check',r:['+Free disk space','+Windows updates','+Malware scan'],hit:2},mark:{p:'ok'}}]},
+
+{id:'outlook-fix',g:'fix',t:'Outlook problem',q:'Outlook is not working. What do you do?',
+ a:['I check webmail first. If webmail works, the problem is in the Outlook app.','I open Outlook in safe mode and turn off add-ins.','If it still fails, I make a new Outlook profile.'],
+ r:'Webmail, safe mode, new profile.',
+ m:'browser-ൽ mail കിട്ടുന്നുണ്ടോ എന്ന് ആദ്യം നോക്കുക. ഉണ്ടെങ്കിൽ പ്രശ്നം Outlook app-ൽ ആണ്.',
+ f:[['How do you open safe mode?','I run outlook.exe /safe.'],['Webmail is also not working. What then?','I check the account, licence and Microsoft 365 service health.'],['The mailbox is full. What do you do?','I help the user delete or archive old mail.']],
+ n:{c:['cloud',322,62,'Webmail'],p:['laptop',322,184,'Outlook app']},l:[['p','c']],
+ s:[{c:'Check webmail in the browser',win:{t:'Browser',r:['_outlook.office.com','Inbox opens fine'],hit:0},mark:{c:'ok',p:'bad'}},{c:'So the problem is the app. Try safe mode',win:{t:'Run',r:['_outlook.exe /safe','*OK'],hit:0}},{c:'Turn off the add-ins',win:{t:'COM Add-ins',r:['PDF add-in','*Remove or turn off'],hit:1}},{c:'Still not working? Make a new profile',win:{t:'Mail (Control Panel)',r:['Show Profiles','*Add'],hit:1}},{c:'Open Outlook and test',go:['c','p','new mail'],win:{t:'Outlook',r:['Inbox: 3 new mails'],hit:0},mark:{p:'ok'}}]},
+
+{id:'blue-screen',g:'fix',t:'Blue screen or no start',q:'The PC shows a blue screen. What do you do?',
+ a:['I note the stop code and restart the PC.','I remove new USB devices and start in Safe Mode.','Then I remove the last driver or update.'],
+ r:'Note the code, Safe Mode, undo the last change.',
+ m:'code എഴുതി വെക്കുക, Safe Mode-ൽ തുറക്കുക, അവസാനം ഇട്ട driver അല്ലെങ്കിൽ update മാറ്റുക.',
+ f:[['The PC has no power. What do you check?','The wall socket, the cable, then the power supply.'],['Power is on but no display?','I check the monitor and cable, then reseat the RAM.'],['How do you save the user files?','I take a copy from Safe Mode, or connect the disk to another PC.']],
+ n:{p:['pc',322,110,'User PC']},
+ s:[{c:'Note the stop code',win:{k:2,t:'',r:['Your PC ran into','a problem.','Stop code:','VIDEO_TDR_FAILURE'],hit:-1},mark:{p:'bad'}},{c:'Remove new USB devices and restart',win:{t:'Quick check',r:['Remove USB devices','*Restart'],hit:1}},{c:'Start in Safe Mode',win:{t:'Startup Settings',r:['Enable Safe Mode','Safe Mode with Networking'],hit:0}},{c:'Remove the last driver or update',win:{t:'Device Manager',r:['Display driver','*Roll back driver'],hit:1}},{c:'Restart normally and test',win:{t:'Windows',r:['Welcome'],hit:0},mark:{p:'ok'}}]},
+
+{id:'meeting-room',g:'fix',t:'Meeting room sound',q:'There is no sound in the meeting room. What do you do?',
+ a:['I check cables, power and the mute button.','In Teams or Zoom, I choose the correct speaker, mic and camera.','I make a test call before the meeting.'],
+ r:'Cable, mute, device, test call.',
+ m:'cable, mute, ശരിയായ device select ചെയ്തോ. മിക്ക പ്രശ്നവും ഇതിലൊന്നാണ്.',
+ f:[['The screen shows nothing. What do you check?','The HDMI cable and the input source. Then I press Windows + P.'],['There is an echo. Why?','Two mics or speakers are on. I mute one.']],
+ n:{t:['tv',322,64,'Room screen'],s:['speaker',322,184,'Speaker']},l:[['t','s']],
+ s:[{c:'Check cable, power and mute',win:{t:'In the room',r:['Cables are connected','Speaker is on','Not on mute'],hit:0},mark:{s:'!'}},{c:'Open the device settings in Teams',win:{t:'Teams settings',r:['General','Devices'],hit:1}},{c:'Choose the room speaker and mic',win:{t:'Devices',r:['Speaker: Room speaker','Microphone: Room mic','Camera: Room camera'],hit:0}},{c:'Make a test call',win:{t:'Devices',r:['*Make a test call'],hit:0},go:['t','s','sound'],mark:{s:'ok'}}]},
+
+/* ===== HR ===== */
+{id:'introduce',g:'hr',t:'Tell me about yourself',q:'Tell me about yourself.',
+ a:['I am an IT Support Engineer. I have a diploma in Cyber Defence and the CEH certificate.','I have worked with Windows, Active Directory, Microsoft 365, printers and networks.','I am in Dubai, and I am ready to join.'],
+ r:'Who I am, what I can do, what I want.',
+ m:'ആരാണ്, എന്ത് അറിയാം, എന്ത് വേണം. ഈ മൂന്ന് കാര്യം 30 second-ൽ പറയുക. ശരിക്കും ചെയ്ത കാര്യങ്ങൾ മാത്രം പറയുക.',
+ f:[['You did it only in a lab. What do you say?','"I practised this in a lab, and I am ready to do it at work." It is honest and it is a good answer.'],['What is your visa status?','Say the exact type and the end date. Keep it ready.'],['What is your expected salary?','Check the market first. Then say a range, not one number.']],
+ n:{i:['boss',100,155,'Interviewer',{z:2.9}],y:['it',300,155,'You',{z:2.9}]},
+ s:[{c:'They ask you',say:['i','Tell me|about yourself']},{c:'First: who you are',say:['y','I am an IT|Support Engineer']},{c:'Second: what you can do',say:['y','I know Windows,|AD and Microsoft 365']},{c:'Third: what you want',say:['y','I am in Dubai,|ready to join']},{c:'Stop there, smile and wait',mark:{i:'ok'},on:['y']}]},
+
+{id:'why-it',g:'hr',t:'Why IT support?',q:'Why do you want this job?',
+ a:['I like solving problems and helping people.','IT support teaches me every part of IT.','I want to grow here, step by step, into systems and security.'],
+ r:'I like it, I learn, I grow.',
+ m:'ഇഷ്ടമാണ്, പഠിക്കാൻ പറ്റും, വളരാൻ പറ്റും. ഈ മൂന്ന് കാര്യം പറഞ്ഞാൽ മതി.',
+ f:[['Where do you see yourself in five years?','As a system administrator or security engineer in a good company.'],['What is your strength?','I stay calm, I learn fast, and I finish what I start.'],['What is your weakness?','Sometimes I try too long alone. Now I set a time limit and ask for help.']],
+ n:{y:['it',52,116,'You'],a:['bar',156,204,'IT support',{w:120}],b:['bar',222,140,'System admin',{w:130}],c:['bar',306,76,'Security engineer',{w:148}]},l:[['a','b'],['b','c']],
+ s:[{c:'Start with IT support: learn every part',on:['a'],say:['y','I like fixing things']},{c:'Next: manage servers and networks',on:['b'],go:['a','b','learn']},{c:'Then: grow into security',on:['c'],go:['b','c','grow'],mark:{c:'ok'}}]},
+
+{id:'priority',g:'hr',t:'Many tickets together',q:'Many tickets come at the same time. What do you do first?',
+ a:['I check how many users are affected and how urgent it is.','A server problem comes first. One mouse can wait.','I tell every user when I will help.'],
+ r:'Many users first, one user next.',
+ m:'എത്ര പേർക്ക് പ്രശ്നമുണ്ട് എന്ന് നോക്കുക. കൂടുതൽ പേരെ ബാധിക്കുന്നത് ആദ്യം. ബാക്കിയുള്ളവരോട് സമയം പറയുക.',
+ k:[['Incident','Something is broken'],['Service request','User needs something new'],['SLA','The agreed time to reply and fix'],['Escalate','Send it to the next level']],
+ f:[['What is an SLA?','The agreed time to reply to a ticket and fix it.'],['When do you escalate?','When I cannot fix it in time, or I do not have access. I send all the details.'],['Which ticket tools do you know?','ServiceNow, Jira and Freshservice are common ones. Say only the ones you have used.']],
+ n:{y:['it',52,120,'You'],a:['bar',282,46,'Mouse not working',{w:170}],b:['bar',282,120,'Server is down',{w:170}],c:['bar',282,194,'New laptop needed',{w:170}]},l:[['y','a'],['y','b'],['y','c']],
+ s:[{c:'Three tickets come together',on:['a','b','c']},{c:'Check: how many users are affected?',set:{a:'1 user',b:'50 users',c:'1 user, next week'}},{c:'Server first',go:['y','b','fix now'],mark:{b:'ok'}},{c:'Tell the others when you will come',go:[['y','a','30 min'],['y','c','today']]},{c:'Finish the rest',mark:{a:'ok',c:'ok'}}]},
+
+{id:'angry-user',g:'hr',t:'Angry user',q:'How do you handle an angry user?',
+ a:['I stay calm and listen first.','I say sorry for the trouble, and I tell what I will do and when.','After fixing, I check with the user again.'],
+ r:'Listen, sorry, plan, follow up.',
+ m:'തർക്കിക്കരുത്. ആദ്യം കേൾക്കുക, sorry പറയുക, എപ്പോൾ ശരിയാകുമെന്ന് പറയുക.',
+ f:[['The user is a manager and wants it now. What do you do?','I stay polite, tell the real time, and inform my senior.'],['The user made the mistake. What do you say?','I do not blame. I fix it and show how to avoid it.']],
+ n:{u:['woman',100,155,'User',{z:2.9}],y:['it',300,155,'You',{z:2.9}]},
+ s:[{c:'The user is angry',say:['u','My PC is not|working again!'],mark:{u:'!'}},{c:'Listen. Do not interrupt',say:['y','I understand.|Sorry for this.']},{c:'Tell the plan and the time',say:['y','I will fix it|in 15 minutes.']},{c:'Fix it, then check again',say:['y','Is everything|OK now?']},{c:'The user is happy',say:['u','Yes, thank you!'],mark:{u:'ok'}}]},
+
+{id:'dont-know',g:'hr',t:'You do not know the answer',q:'What do you do if you do not know the solution?',
+ a:['I say it honestly.','I check the documents and Microsoft Learn, and I test carefully.','If it takes too long, I escalate to a senior with full details.'],
+ r:'Honest, search, test, escalate.',
+ m:'അറിയില്ലെങ്കിൽ അറിയില്ല എന്ന് പറയാം, പക്ഷേ എങ്ങനെ കണ്ടുപിടിക്കുമെന്ന് കൂടി പറയുക. ഊഹിച്ച് പറയരുത്.',
+ f:[['You do not know the interview question. What do you say?','"I have not worked on that yet, but I would check the documents and learn it."'],['What details do you give when you escalate?','The user, the error, when it started, and what I already tried.']],
+ n:{y:['it',52,120,'You'],d:['doc',196,56,'Documents'],t:['laptop',196,186,'Test PC'],s:['boss',344,120,'Senior']},l:[['y','d'],['y','t'],['y','s']],
+ s:[{c:'Say it honestly',say:['y','I will find out'],on:['y']},{c:'Search the documents',go:['y','d','search']},{c:'Test on a safe PC',go:['y','t','test'],mark:{t:'ok'}},{c:'Still stuck? Escalate with details',go:['y','s','details'],mark:{s:'ok'}}]}
+];
+
+/* ---------- DRAWING ---------- */
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N='#17307c',N2='#0a1840',B='#2f7bff',B2='#1c5fd8',BL='#2468ea',LT='#dbe7ff',MD='#8fb6ff',W='#ffffff',E='#a9bfe8',RD='#d93a45',HAIR='#2a1a14';
+const R=(x,y,w,h,f,r=0,s='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${s}/>`;
+const O=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`;
+const P=(d,f,s='')=>`<path d="${d}" fill="${f}" ${s}/>`;
+const LN=(d,c,w=2)=>P(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
+const edge=`stroke="${E}" stroke-width="1.6"`;
+const face=(skin,neck)=>R(-4,1,8,9,neck)+`<ellipse cx="0" cy="-7" rx="9.3" ry="10.6" fill="${skin}"/>`;
+const looks=(mouth='#9c3b34')=>O(-3.7,-7.4,1.25,N2)+O(3.7,-7.4,1.25,N2)+LN('M-5.8-10.6q2-1.3 4-.5M5.8-10.6q-2-1.3-4-.5',HAIR,1.1)+LN('M-3-2.2q3 2.6 6 0',mouth,1.2);
+const body=(f,s='')=>P('M-24 25c0-13 8-18 24-18s24 5 24 18z',f,s);
+const I={
+ pt:()=>'',
+ laptop:()=>R(-21,-21,42,30,N,3.5)+R(-18,-18,36,24,B,1.5)+R(-13,-13,16,3,W,1.5)+R(-13,-7,25,3,MD,1.5)+R(-13,-1,19,3,MD,1.5)+P('M-29 10h58l-5 7h-48z',E)+R(-6,10,12,2.4,'#7f99cf',1),
+ pc:()=>R(-26,-23,52,35,N,3.5)+R(-22,-19,44,27,B,1.5)+R(-16,-13,18,3,W,1.5)+R(-16,-7,30,3,MD,1.5)+R(-16,-1,22,3,MD,1.5)+R(-4,12,8,6,E)+R(-14,17,28,4,N,2),
+ tv:()=>R(-31,-23,62,39,N,3.5)+R(-28,-20,56,33,B,1.5)+O(-11,-8,5,W)+P('M-21 9c0-8 4-10 10-10s10 2 10 10z',W)+O(12,-8,5,LT)+P('M2 9c0-8 4-10 10-10s10 2 10 10z',LT)+R(-12,18,24,3.4,E,1.7),
+ phone:()=>R(-14,-25,28,48,N,5.5)+R(-11,-20,22,36,B,2)+R(-7,-14,13,3,W,1.5)+R(-7,-8,10,3,MD,1.5)+O(0,19.4,1.9,E),
+ server:()=>[-24,-8,8].map(y=>R(-21,y,42,14,N,3)+R(11,y,10,14,N2,3)+R(-16,y+5.5,15,3,MD,1.5)+O(15.4,y+7,2.3,B)).join(''),
+ router:()=>LN('M-17-4v-18M17-4v-18',E,3.6)+R(-28,-6,56,22,N,5.5)+R(-28,9,56,7,N2,3.5)+[-17,-8,1].map(x=>O(x,2,2.5,MD)).join('')+O(16,2,3,B),
+ switch:()=>R(-35,-12,70,26,N,3.5)+R(-35,8,70,6,N2,3)+[-29,-18,-7,4,15].map(x=>R(x,-6,8.4,8.4,MD,1.4)).join('')+O(29.6,-2,2.4,B),
+ fw:()=>R(-25,-22,50,44,B,3.5)+P('M13-22h8.500a3.500 3.500 0 0 1 3.500 3.500v37a3.500 3.500 0 0 1-3.500 3.500H13z',B2)+LN('M-25-11h50M-25 0h50M-25 11h50M-9-22v11M9-22v11M0-11V0M-17-11V0M17-11V0M-9 0v11M9 0v11M0 11v11M-17 11v11M17 11v11',W,1.8),
+ globe:()=>O(0,0,23.500,B)+P('M0-23.500a23.500 23.500 0 0 1 0 47 31 31 0 0 0 0-47z',B2)+LN('M-23 0h46M0-23v46M-19-12h38M-19 12h38M0-23c-14 13-14 33 0 46M0-23c14 13 14 33 0 46',W,1.7),
+ cloud:()=>P('M-20 17a13 13 0 0 1-2-26A18 18 0 0 1 11-14 14 14 0 0 1 22 17z',W,edge)+P('M-32 6a13 13 0 0 0 12 10.500h42a14 14 0 0 0 13-10.500z',LT),
+ printer:()=>R(-15,-25,30,17,W,1,edge)+R(-27,-10,54,24,N,4.500)+R(-27,6,54,8,N2,4)+O(19,-3,2.6,B)+R(-16,4,32,20,W,1,edge)+R(-11,10,20,2.6,B)+R(-11,15,14,2.6,MD),
+ user:()=>body(B)+P('M5 7.400C17 8.500 24 13 24 25H10z',B2)+face('#d9a273','#c18a5c')+P('M-10-7c-1.500-9 3-13.500 10-13.500S11.500-16 10-7c-1.500-4-3-6.500-10-6.500S-8.500-11-10-7z',HAIR)+looks(),
+ woman:()=>P('M-12 7c-4-20 0-29 12-29S16-13 12 7z','#40241a')+body('#6ea0ff')+P('M5 7.400C17 8.500 24 13 24 25H10z','#4c86f2')+face('#eabf98','#d5a57c')+P('M-10-6c0-9 4-13 10.500-13S10-15 10-6c-3-2-6-4-8-7.500C0-10-5-7-10-6z','#40241a')+looks(),
+ boss:()=>P('M-14 12c-3-24 2-35 14-35s17 11 14 35z',W,edge)+body(W,edge)+LN('M0 11v8',E,1.6)+face('#c58c5c','#ab7447')+P('M-9.500-6C-9.500 3-5 6 0 6S9.500 3 9.500-6C8-1.500 6-.5 3.500-3.500h-7C-6-.5-8-1.500-9.500-6z',HAIR)+LN('M-2.600-1.500h5.200','#9c3b34',1.3)+O(-3.7,-7.6,1.25,N2)+O(3.7,-7.6,1.25,N2)+LN('M-5.800-10.600q2-1.200 4-.3M5.800-10.600q-2-1.200-4-.3',HAIR,1.1)+P('M-10.500-9c0-9 4-11.500 10.500-11.500S10.500-18 10.500-9C8-13.500 5-15 0-15s-8 1.500-10.500 6z',W)+LN('M-10-15.500q10-5.500 20 0M-10.400-13q10.400-5.500 20.800 0',N2,1.7),
+ it:()=>body(N)+P('M5 7.400C17 8.500 24 13 24 25H10z',N2)+P('M-5 7.500 0 14l5-6.500z',W)+LN('M-7 8.300 2 18M7 8.300 4 17',B,1.5)+R(-1,17,8,6,W,1.4)+R(.6,18.600,4.800,1.500,B)+face('#cf9565','#b67d50')+P('M-10-7c-1.500-9 3-13.500 10-13.500S11.500-16 10-7c-1-4-4-5.500-7-6.500C-1-12-7-12-10-7z',HAIR)+looks()+LN('M-11-8a11 13 0 0 1 22 0',B,2)+R(-13,-10,4.400,7.500,B,2.200)+R(8.600,-10,4.400,7.500,B,2.200)+LN('M11-3c0 4-3 5-6 5',B,1.300),
+ hacker:()=>body(N2)+P('M-14-5C-14-17-8-23 0-23S14-17 14-5C14 4 8 9 0 9S-14 4-14-5z','#1b2a5c')+P('M-9-6a9 9.500 0 0 1 18 0c0 6-4 9.500-9 9.500S-9 0-9-6z','#050b20')+O(-3.700,-6,1.900,'#ff5a66')+O(3.700,-6,1.900,'#ff5a66'),
+ mail:()=>R(-25,-17,50,34,W,3.500,edge)+P('M-24 14 0-2l24 16a3 3 0 0 1-2 2h-44a3 3 0 0 1-2-2z',LT)+LN('M-23-15 0 3l23-18',B,2.600),
+ folder:()=>P('M-26-15a3 3 0 0 1 3-3h14l6 6h26a3 3 0 0 1 3 3v24h-52z',B2)+P('M-26-6h52v23a3 3 0 0 1-3 3h-46a3 3 0 0 1-3-3z',B)+R(-19,11,16,3,W,1.500),
+ doc:()=>P('M-17-24h24l10 10v36h-34z',W,edge)+P('M7-24v10h10z',MD)+R(-11,-6,22,3,B,1.500)+[1,8].map(y=>R(-11,y,22,3,MD,1.500)).join(''),
+ list:()=>R(-23,-21,46,42,W,4,edge)+[-11,0,11].map(y=>O(-13,y,3.800,B)+R(-5,y-1.700,20,3.400,MD,1.700)).join(''),
+ disk:()=>R(-20,-25,40,48,N,4.500)+R(12,-25,8,48,N2,4)+O(-3,-6,13.500,MD)+O(-3,-6,4.400,N)+LN('M9 14-1-3',W,3),
+ cam:()=>R(-28,-20,5,36,E,2)+LN('M-23 2l12-6',E,5)+`<g transform="rotate(14)">`+R(-17,-16,40,19,W,4.500,edge)+R(17,-14,10,15,N,3)+O(22.500,-6.500,3.200,B)+`</g>`,
+ nvr:()=>R(-31,-12,62,26,N,3.500)+R(-31,8,62,6,N2,3)+R(-25,-6,24,8,B,1.500)+[7,15,23].map(x=>O(x,-2,2.500,x==23?RD:MD)).join(''),
+ lock:()=>LN('M-10-4v-8a10 10 0 0 1 20 0v8',N,5)+R(-19,-6,38,29,B,4.500)+P('M10-6h4.500a4.500 4.500 0 0 1 4.500 4.500v20a4.500 4.500 0 0 1-4.500 4.500H10z',B2)+O(0,6,3.800,W)+R(-1.600,7,3.200,9,W),
+ shield:()=>P('M0-26 22-18c0 21-5 33-22 43C-17 15-22 3-22-18z',B)+P('M0-26 22-18c0 21-5 33-22 43z',B2)+LN('M-9-1l7 7 12-14',W,5),
+ chart:()=>R(-28,-23,56,46,N,4.500)+R(-23,-18,46,36,'#fff',2)+LN('M-18 9l8-9 7 5 8-15 7 9 6-4',B,3),
+ speaker:()=>R(-17,-26,34,50,N,4.500)+R(9,-26,8,50,N2,4)+O(-2,-13,5.500,MD)+O(-2,8,10.500,MD)+O(-2,8,4.500,B)
+};
+const wide=s=>[...s].reduce((n,c)=>n+(/[ilI.,:'!|]/.test(c)?4.2:/[mwMW@%]/.test(c)?11.6:/[A-Z0-9]/.test(c)?8.8:7.4),0);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),Y=y=>y*1.28+7;
+const tag=(x,y,s,c='dk',st='')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="middle" ${st}>${esc(s)}</text>`;
+
+function stateAt(t,i){
+  const X={vis:{},mark:{},set:{},chip:{},cut:{},tun:null,win:null};
+  for(const k in t.n)X.vis[k]=!t.n[k][4]?.h;
+  t.s.slice(0,i+1).forEach(s=>{
+    (s.show||[]).forEach(k=>X.vis[k]=true);(s.hide||[]).forEach(k=>X.vis[k]=false);
+    Object.assign(X.mark,s.mark);Object.assign(X.set,s.set);
+    (s.clr||[]).forEach(k=>X.chip[k]=[]);
+    for(const k in s.add||{})X.chip[k]=(X.chip[k]||[]).concat(s.add[k]);
+    (s.cut||[]).forEach(k=>X.cut[k]=true);
+    if('tun' in s)X.tun=s.tun;if('win' in s)X.win=s.win;
+  });
+  return X;
+}
+const gos=s=>!s.go?[]:Array.isArray(s.go[0])?s.go:[s.go];
+
+function draw(svg,t,i){
+  const s=t.s[i],X=stateAt(t,i),V=i?stateAt(t,i-1):stateAt({...t,s:[]},0),xy=k=>[t.n[k][1],Y(t.n[k][2])];
+  let o='';
+  for(const [x,y,w,h,l] of t.z||[])o+=`<rect class="zn" x="${x}" y="${Y(y)}" width="${w}" height="${h*1.28}" rx="16"/>`;
+  const hot=gos(s).map(g=>[g[0],g[1]].sort().join());
+  for(const [a,b] of t.l||[]){if(!X.vis[a]||!X.vis[b])continue;const [x1,y1]=xy(a),[x2,y2]=xy(b);
+    o+=`<line class="ln${X.cut[a+'-'+b]?' cut':hot.includes([a,b].sort().join())?' hot':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+  for(const [x,y,,,l] of t.z||[])o+=`<text class="lb sb" x="${x+14}" y="${Y(y)+21}" style="text-anchor:start">${esc(l)}</text>`;
+  if(X.tun){const [x1,y1]=xy(X.tun[0]),[x2,y2]=xy(X.tun[1]);o+=`<line x1="${x1+26}" y1="${y1}" x2="${x2-22}" y2="${y2}" stroke="${B}" stroke-width="40" stroke-linecap="round" opacity=".22"/>`}
+  for(const k in t.n){if(!X.vis[k])continue;const [ic,x,,lb,op={}]=t.n[k],y=xy(k)[1],on=(s.on||[]).includes(k),z=op.z||1;let g='',mx=22*z,my=-22*z;
+    if(ic=='bar'){const w=op.w,sub=X.set[k],h=sub?Math.max(42,op.H||34):op.H||34;
+      g=R(-w/2,-h/2,w,h,on?BL:W,9,on?'':edge)+(sub?tag(0,-4,lb,on?'inv':'dk')+tag(0,13,sub,on?'inv':'sb'):tag(0,4.6,lb,on?'inv':'dk'));mx=w/2-4;my=-h/2+2}
+    else if(ic!='pt'){g=(on?`<circle class="halo" r="${z>1?0:37}"/>`:'')+`<ellipse cx="0" cy="${25*z}" rx="${27*z}" ry="${3.4*z}" fill="#5d83cf" opacity=".22"/>`+(z>1?`<g transform="scale(${z})">${I[ic]()}</g>`:I[ic]())+`<text class="lb" y="${25*z+17}">${esc(lb)}</text>`;let yy=25*z+33;
+      if(X.set[k]){g+=`<text class="sb" y="${yy}">${esc(X.set[k])}</text>`;yy+=16}
+      const had=(V.chip[k]||[]).length;
+      (X.chip[k]||[]).forEach((c,j)=>{const w=wide(c)+16;g+=`<g class="${j>=had?'pop':''}">${R(-w/2,yy-9+j*24,w,21,W,10.5,edge)}${tag(0,yy+6+j*24,c)}</g>`})}
+    const m=X.mark[k];
+    if(m)g+=`<g transform="translate(${mx} ${my})"><g class="${V.mark[k]!=m?'pop':''}">${O(0,0,10.5,m=='ok'?B:RD,`stroke="#fff" stroke-width="2"`)}${m=='ok'?LN('M-4.300.2l3 3.400 5.800-6.800',W,2.6):m=='!'?R(-1.5,-6,3,7,W,1.5)+O(0,4.4,1.9,W):LN('M-3.400-3.400l6.800 6.800M3.400-3.400l-6.800 6.800',W,2.6)}</g></g>`;
+    o+=`<g transform="translate(${x} ${y})"><g class="${V.vis[k]?'':'pop'}">${g}</g></g>`}
+  if(X.win)o+=win(X.win);
+  if(s.say){const [k,tx]=s.say,[x,y]=xy(k),z=t.n[k][4]?.z||1,me=t.n[k][0]=='it',f=me?BL:W,ls=tx.split('|'),q=z>1?1.24:1,w=Math.max(...ls.map(wide))*q+28,h=ls.length*18*q+16,bx=clamp(x-w/2,5,395-w),by=Math.max(4,y-24*z-(z>1?18:12)-h);
+    o+=`<g class="pop">${R(bx+1,by+5,w-2,h,'#3c62ad',13,'opacity=".18"')}${R(bx,by,w,h,f,13,me?'':`stroke="#dfe7f7" stroke-width="1"`)}${P(`M${x-8} ${by+h-1}h16l-8 9z`,f)}${ls.map((l,j)=>tag(bx+w/2,by+8+13*q+j*18*q,l,me?'inv':'dk',`style="font-size:${13*q}px"`)).join('')}</g>`}
+  gos(s).forEach(([,,lb,tone],j)=>{const w=wide(lb)+20,bad=tone=='bad'||tone=='lost';o+=`<g class="pk" data-j="${j}">${R(-w/2,-13,w,26,bad?RD:BL,13,'stroke="#fff" stroke-width="2"')}${tag(0,4.6,lb,'inv')}</g>`});
+  svg.innerHTML=o;
+  svg.setAttribute('aria-label',t.t+(s.c?': '+s.c:''));
+  svg.querySelectorAll('.pk').forEach(el=>{const j=+el.dataset.j,g=gos(s)[j],n=gos(s).length,[x1,y1]=xy(g[0]),[x2,y2]=xy(g[1]),lost=g[3]=='lost',hw=wide(g[2])/2+10;
+    const at=f=>`translate(${clamp(x1+(x2-x1)*f,hw+2,398-hw).toFixed(1)}px,${(y1+(y2-y1)*f).toFixed(1)}px)`;
+    const same=gos(s).filter(q=>q[0]==g[0]&&q[1]==g[1]).length>1;
+    el.style.transform=at(same?.25+j*.25:.5);
+    if(still||!el.animate)return;
+    el.style.opacity=0;
+    el.animate([{transform:at(.16),opacity:0},{transform:at(.24),opacity:1,offset:.14},{transform:at(lost?.5:.78),opacity:1,offset:lost?.5:.82},{transform:at(lost?.54:.84),opacity:0,offset:lost?.62:1},{transform:at(lost?.54:.84),opacity:0}],{duration:1700,iterations:Infinity,delay:same?j*420:n>1?j*120:0,easing:'ease-in-out'})});
+  const cu=svg.querySelector('.cur');
+  if(cu&&!still&&cu.animate)cu.animate([{transform:'translate(214px,300px)'},{transform:`translate(${cu.dataset.x}px,${cu.dataset.y}px)`}],{duration:750,easing:'cubic-bezier(.3,.1,.2,1)',fill:'both'});
+}
+function win({t,r,hit,k}){
+  const x=14,w=234,rh=36,h=(k==2?16:34)+r.length*(k==1?24:k==2?26:rh)+(k?18:12),y=Math.max(20,(316-h)/2);
+  let o=R(x+2,y+8,w-4,h,'#3c62ad',14,'opacity=".2"');
+  if(k==2)return o+R(x,y,w,h,B2,14)+r.map((l,j)=>`<text class="inv" x="${x+18}" y="${y+33+j*26}">${esc(l)}</text>`).join('');
+  o+=R(x,y,w,h,k?N2:W,14,k?'':`stroke="#d3dff5" stroke-width="1"`)+P(`M${x} ${y+30}v-16a14 14 0 0 1 14-14h${w-28}a14 14 0 0 1 14 14v16z`,k?'#22356f':LT)+`<text class="${k?'inv':'dk'}" x="${x+15}" y="${y+20}">${esc(t)}</text>`+[0,1,2].map(j=>O(x+w-18-j*12,y+15,3.4,k?'#5d77bd':j?MD:B)).join('');
+  if(k)return o+r.map((l,j)=>`<text class="mono" xml:space="preserve" x="${x+14}" y="${y+56+j*24}">${esc(l)}</text>`).join('');
+  let cx=0,cy=0;
+  r.forEach((l,j)=>{const c=l[0],ty=/[_*+]/.test(c)?c:'',tx=ty?l.slice(1):l,ry=y+37+j*rh,on=j==hit;
+    if(ty=='*'){const bw=wide(tx)+34;o+=R(x+12,ry+2,bw,30,on?BL:LT,9)+tag(x+12+bw/2,ry+21.5,tx,on?'inv':'sb');if(on){cx=x+12+bw*.76;cy=ry+19}}
+    else if(ty=='_'){o+=R(x+12,ry+2,w-24,30,W,8,`stroke="${on?B:E}" stroke-width="${on?2.4:1.4}"`)+`<text class="dk" x="${x+23}" y="${ry+21.5}">${esc(tx)}</text>`;if(on){cx=x+w-52;cy=ry+19}}
+    else{if(on)o+=R(x+7,ry+1,w-14,32,LT,8);
+      if(ty=='+')o+=R(x+14,ry+9,16,16,B,4)+LN(`M${x+18} ${ry+17}l3 3.400 5.400-6.600`,W,2.2);
+      o+=`<text class="dk" x="${x+(ty=='+'?38:19)}" y="${ry+21.5}">${esc(tx)}</text>`;if(on){cx=x+w-38;cy=ry+19}}
+  });
+  if(cx)o+=`<circle class="ring" cx="${cx}" cy="${cy}" r="14" fill="none" stroke="${B}" stroke-width="3"/><g class="cur" data-x="${cx}" data-y="${cy}" style="transform:translate(${cx}px,${cy}px)">${P('M0 0v18l4.600-4.200 3 6.800 3.600-1.600-3-6.600H14z',N2,`stroke="${W}" stroke-width="1.6" stroke-linejoin="round"`)}</g>`;
+  return o;
+}
+
+/* ---------- APP ---------- */
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('itprep.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('itprep.'+k,JSON.stringify(v))}catch{}}};
+const main=$('main'),byId=Object.fromEntries(T.map(t=>[t.id,t])),known=new Set(mem.get('known',[]).filter(k=>byId[k]));
+const WAIT={t:'Practice interview',n:{i:['boss',100,155,'Interviewer',{z:2.9}],y:['it',300,155,'You',{z:2.9}]},s:[{say:['i','Take your time.|Say it out loud.']},{say:['i','Great answers!'],mark:{y:'ok'}}]};
+let cur=byId[mem.get('last','dns')]||T[0],step=0,playing=!still,timer,prac=false,queue=[],group='all';
+const tick='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Known"><path d="M2.5 8.5l3.6 4L13.5 4"/></svg>';
+const isOpen=()=>!prac||main.classList.contains('open');
+
+function list(){
+  const w=$('find').value.trim().toLowerCase();let o='';
+  for(const g in G){const x=T.filter(t=>t.g==g&&(!w||(t.t+' '+t.q+' '+t.a.join(' ')+(t.k||[]).join(' ')).toLowerCase().includes(w)));
+    if(x.length)o+=`<section><h2>${G[g]}</h2><ul>${x.map(t=>`<li><button data-id="${t.id}" aria-current="${!prac&&t==cur}"><span>${esc(t.t)}</span>${known.has(t.id)?tick:''}</button></li>`).join('')}</ul></section>`}
+  $('list').innerHTML=o||'<p class="none">No topic found. Try a shorter word.</p>';
+  $('ready').textContent=`${known.size} of ${T.length} topics known`;
+  $('bar').style.width=known.size/T.length*100+'%';
+}
+function setKnown(t,on){on?known.add(t.id):known.delete(t.id);mem.set('known',[...known]);list();btn()}
+function btn(){const k=known.has(cur.id);$('know').setAttribute('aria-pressed',k);$('know').innerHTML=k?'Known':'I know this'}
+const mark=(box,i)=>[...$(box).querySelectorAll('button')].forEach((b,j)=>{b.classList.toggle('past',j<i);j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+function frame(i){
+  step=i;clearTimeout(timer);
+  if(!isOpen())return draw($('st'),WAIT,queue.length?0:1);
+  const d=i==cur.s.length-1?5100:3400;
+  draw($('st'),cur,i);mark('segs',i);mark('steps',i);
+  $('segs').style.setProperty('--d',d+'ms');$('segs').classList.toggle('run',playing);
+  $('now').innerHTML=`Step ${i+1} of ${cur.s.length} · <b>${esc(cur.s[i].c)}</b>`;
+  if(playing)timer=setTimeout(()=>frame((step+1)%cur.s.length),d);
+}
+function look(){$('play').innerHTML=playing?'<svg viewBox="0 0 18 18"><path d="M4 2h4v14H4zM10 2h4v14h-4z"/></svg>':'<svg viewBox="0 0 18 18"><path d="M4 1.5l12 7.5-12 7.5z"/></svg>';$('play').setAttribute('aria-label',playing?'Pause animation':'Play animation')}
+function topic(t){
+  cur=t;hush();
+  $('grp').textContent=G[t.g];$('q').textContent=t.q;$('q').classList.toggle('long',t.q.length>30);
+  $('a').innerHTML=t.a.map(x=>`<p>${esc(x)}</p>`).join('');
+  $('segs').innerHTML=t.s.map((s,j)=>`<button data-j="${j}" aria-label="Step ${j+1}: ${esc(s.c)}"><i></i></button>`).join('');
+  $('steps').innerHTML=t.s.map((s,j)=>`<li><button data-j="${j}"><b>${j+1}</b><span>${esc(s.c)}</span></button></li>`).join('');
+  $('keep').textContent=t.r;$('ml').textContent=t.m;$('kbox').hidden=!t.k;
+  $('k').innerHTML=(t.k||[]).map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+  $('f').innerHTML=t.f.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+  const i=T.indexOf(t),p=T[(i+T.length-1)%T.length],n=T[(i+1)%T.length];
+  $('prev').innerHTML=`<small>Previous</small>${esc(p.t)}`;$('prev').dataset.id=p.id;
+  $('next').innerHTML=`<small>Next</small>${esc(n.t)}`;$('next').dataset.id=$('skip').dataset.id=n.id;
+  btn();frame(0);
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function fill(){queue=shuffle(T.filter(t=>(group=='all'||t.g==group)&&!known.has(t.id)));ask()}
+function ask(){
+  main.classList.remove('open');
+  const none=!queue.length;$('done').hidden=!none;$('reveal').hidden=none;
+  $('left').textContent=none?'':queue.length+(queue.length==1?' question left':' questions left');
+  if(none){hush();$('q').textContent='All done';$('q').classList.remove('long');$('grp').textContent='';return frame(0)}
+  topic(queue[0]);
+}
+function route(focus){
+  const h=location.hash.slice(1);prac=h=='practice';
+  main.classList.toggle('prac',prac);main.classList.remove('open');document.body.classList.remove('menu');$('done').hidden=true;$('reveal').hidden=false;$('start').hidden=prac;
+  if(prac)fill();else{const t=byId[h]||cur;mem.set('last',t.id);topic(t)}
+  list();scrollTo(0,0);if(focus)$('q').focus({preventScroll:true});
+}
+const to=id=>{if(location.hash=='#'+id)route(true);else location.hash=id};
+
+/* voice */
+const voice=self.speechSynthesis;
+function hush(){try{voice?.cancel()}catch{}$('hear').textContent='Listen'}
+if(!voice||!self.SpeechSynthesisUtterance)$('hear').hidden=true;
+$('hear').onclick=()=>{
+  if($('hear').textContent=='Stop')return hush();
+  hush();const u=new SpeechSynthesisUtterance(cur.a.join(' ').replace(/\bAAAA\b/g,'quad A').replace(/\\\\server\\share/g,'server, share'));
+  u.lang='en-GB';u.rate=.88;u.onend=u.onerror=()=>$('hear').textContent='Listen';$('hear').textContent='Stop';voice.speak(u)};
+
+$('pick').innerHTML='<option value="all">All topics</option>'+Object.entries(G).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('pick').onchange=e=>{group=e.target.value;fill()};
+$('list').onclick=e=>{const b=e.target.closest('[data-id]');if(b)to(b.dataset.id)};
+$('prev').onclick=$('next').onclick=$('skip').onclick=e=>to(e.currentTarget.dataset.id);
+$('steps').onclick=$('segs').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;playing=false;look();frame(+b.dataset.j);
+  if(e.currentTarget==$('steps')){const r=$('st').getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)$('st').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}};
+$('play').onclick=()=>{playing=!playing;look();frame(playing?(step+1)%cur.s.length:step)};
+$('know').onclick=()=>setKnown(cur,!known.has(cur.id));
+$('start').onclick=()=>to('practice');
+$('quit').onclick=()=>to(cur.id);
+$('show').onclick=()=>{main.classList.add('open');frame(0);$('yes').focus({preventScroll:true})};
+$('yes').onclick=()=>{setKnown(cur,true);queue.shift();ask();scrollTo(0,0)};
+$('no').onclick=()=>{queue.push(queue.shift());ask();scrollTo(0,0)};
+$('again').onclick=()=>{T.forEach(t=>{if(group=='all'||t.g==group)known.delete(t.id)});mem.set('known',[...known]);list();fill()};
+$('open').onclick=()=>{document.body.classList.add('menu');$('find').focus({preventScroll:true})};
+$('shut').onclick=()=>{document.body.classList.remove('menu');$('open').focus()};
+$('find').oninput=list;
+addEventListener('keydown',e=>{
+  if(e.key=='Escape'&&document.body.classList.contains('menu'))return $('shut').click();
+  if(prac||e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT/.test(e.target.tagName)||document.body.classList.contains('menu'))return;
+  if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
+addEventListener('hashchange',()=>route(true));
+const boot=d=>{if(d?.find)$('find').value=d.find;look();route(false)};
+const hot=self.claude?.hot;
+hot?.snapshot?.(()=>({find:$('find').value}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+self.prep={T,draw};
+}
+</script>
+</body>
+</html>
